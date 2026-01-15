@@ -1,0 +1,3757 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卍 ⁹² ᴹⁱˢᵗᵃᵏᵉ 卍 စာကြည့်တိုက် - စာအုပ်များ</title>
+<!-- ✅✅✅ FAVICON ဒီနေရာမှာ ထည့်ပါ ✅✅✅ -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌀</text></svg>">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Myanmar+Text&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Myanmar+Text&display=swap" rel="stylesheet">
+    <style>
+        /* မူရင်း CSS styles အားလုံး အတိအကျထည့်ထားပါသည် */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Padauk', 'Myanmar Text', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3a 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.5s, color 0.5s;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background: #0a0a0a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .sidebar,
+        body.dark-mode .book-card,
+        body.dark-mode .book-item,
+        body.dark-mode .author-item,
+        body.dark-mode .search-results,
+        body.dark-mode .reader-content,
+        body.dark-mode .popular-books-menu {
+            background: rgba(30, 30, 30, 0.9);
+        }
+
+        body.dark-mode .reader-container {
+            background: #000;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a2a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s, visibility 1s;
+        }
+
+        body.dark-mode .loading-screen {
+            background: #000;
+        }
+
+        .loading-logo {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: transparent;
+            background: linear-gradient(45deg, #ff3366, #33ccff, #ffcc33, #33ff99);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: logoGlow 3s ease infinite, float 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .welcome-text {
+            font-size: 2rem;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeIn 2s forwards 2s;
+        }
+
+        .welcome-text span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: letterDrop 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes letterDrop {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 10, 42, 0.9);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff3366;
+        }
+
+        body.dark-mode header {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 2px solid #33ccff;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #33ccff;
+            text-shadow: 0 0 10px rgba(51, 204, 255, 0.7);
+            animation: logoSpin 20s linear infinite;
+        }
+
+        @keyframes logoSpin {
+            from { transform: rotateY(0); }
+            to { transform: rotateY(360deg); }
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 0.5rem 1rem;
+            width: 300px;
+            border: 1px solid #33ccff;
+            transition: all 0.3s;
+        }
+
+        .search-container:focus-within {
+            box-shadow: 0 0 15px rgba(51, 204, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .search-bar {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            width: 100%;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .menu-btn {
+            background: #ff3366;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .menu-btn:hover {
+            background: #ff0044;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+
+        .theme-btn {
+            background: #33ff99;
+            color: #0a0a2a;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .theme-btn:hover {
+            transform: rotate(30deg);
+            box-shadow: 0 0 15px rgba(51, 255, 153, 0.5);
+        }
+
+        /* Favorite Books Menu Button */
+        .favorite-menu-btn {
+            background: #ff66cc;
+            color: #0a0a2a;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            margin-right: 1rem;
+        }
+
+        .favorite-menu-btn:hover {
+            background: #ff33bb;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 102, 204, 0.4);
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        /* Favorite Books Menu - Left Sidebar */
+        .favorite-books-menu {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 350px;
+            height: 100%;
+            background: rgba(10, 10, 42, 0.95);
+            padding: 2rem;
+            z-index: 101;
+            transition: left 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            overflow-y: auto;
+            border-right: 3px solid #ff66cc;
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        body.dark-mode .favorite-books-menu {
+            background: rgba(0, 0, 0, 0.98);
+        }
+
+        .favorite-books-menu.active {
+            left: 0;
+        }
+
+        .favorite-books-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .favorite-books-menu h2 {
+            color: #ff66cc;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-favorite-menu {
+            background: none;
+            border: none;
+            color: #ff3366;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .close-favorite-menu:hover {
+            transform: rotate(90deg);
+        }
+
+        .favorite-books-list {
+            list-style: none;
+        }
+
+        .favorite-book-item {
+            background: rgba(30, 30, 70, 0.7);
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid #ff66cc;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .favorite-book-item:hover {
+            background: rgba(40, 40, 90, 0.9);
+            transform: translateZ(10px) translateX(5px);
+            border-left: 4px solid #33ccff;
+        }
+
+        .favorite-book-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #f0f0f0;
+        }
+
+        .favorite-book-author {
+            font-size: 0.9rem;
+            color: #33ff99;
+            margin-top: 0.3rem;
+        }
+
+        .remove-favorite-btn {
+            background: transparent;
+            border: none;
+            color: #ff3366;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        .remove-favorite-btn:hover {
+            transform: scale(1.2);
+            background: rgba(255, 51, 102, 0.2);
+        }
+
+        /* Main Content */
+        .content {
+            width: 100%;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .content-title {
+            color: #ffcc33;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        /* Category Buttons */
+        .categories-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .category-btn {
+            background: linear-gradient(135deg, #33ccff, #3366ff);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(51, 102, 255, 0.3);
+        }
+
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(51, 102, 255, 0.5);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #ff3366, #ff6699);
+            box-shadow: 0 4px 8px rgba(255, 51, 102, 0.3);
+        }
+
+        /* Font Controls */
+        .font-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+
+        .font-btn {
+            background: #33ccff;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .font-btn:hover {
+            background: #33aaff;
+            transform: scale(1.1);
+        }
+
+        .font-btn.active {
+            background: #ffcc33;
+            color: #0a0a2a;
+            transform: scale(1.1);
+        }
+
+        .books-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: rgba(20, 20, 50, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(51, 204, 255, 0.2);
+            border: 1px solid #33ccff;
+        }
+
+        .book-cover {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .book-info {
+            padding: 1rem;
+        }
+
+        .book-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #f0f0f0;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-author-card {
+            color: #33ff99;
+            font-size: 0.9rem;
+        }
+
+        .book-category {
+            color: #ffcc33;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Favorite Button on Book Card */
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 2;
+        }
+
+        .favorite-btn:hover {
+            background: rgba(255, 102, 204, 0.8);
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.active {
+            background: #ff66cc;
+            color: #0a0a2a;
+        }
+
+        /* Authors Menu */
+        .authors-menu {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background: rgba(10, 10, 42, 0.95);
+            padding: 2rem;
+            z-index: 101;
+            transition: right 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            overflow-y: auto;
+            border-left: 3px solid #ffcc33;
+            backdrop-filter: blur(10px);
+        }
+
+        body.dark-mode .authors-menu {
+            background: rgba(0, 0, 0, 0.98);
+        }
+
+        .authors-menu.active {
+            right: 0;
+        }
+
+        .authors-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .authors-menu h2 {
+            color: #ffcc33;
+            font-size: 2rem;
+        }
+
+        .close-menu {
+            background: none;
+            border: none;
+            color: #ff3366;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .close-menu:hover {
+            transform: rotate(90deg);
+        }
+
+        .authors-list {
+            list-style: none;
+        }
+
+        .author-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(30, 30, 70, 0.7);
+            border-radius: 10px;
+            border-left: 4px solid #33ff99;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .author-item:hover {
+            background: rgba(40, 40, 90, 0.9);
+            transform: translateX(5px);
+            border-left: 4px solid #33ccff;
+        }
+
+        .author-name {
+            color: #33ccff;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .author-bio {
+            margin-top: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* READER VIEW - FULL SCREEN */
+        .reader-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body.dark-mode .reader-view {
+            background: rgba(0, 0, 0, 0.99);
+        }
+
+        .reader-container {
+            background: #0a0a2a;
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+            border: none;
+            box-shadow: none;
+            animation: readerPop 0.5s forwards;
+        }
+
+        body.dark-mode .reader-container {
+            background: #000;
+        }
+
+        @keyframes readerPop {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Audio Player Styles */
+        .audio-player {
+            background: linear-gradient(135deg, #1a1a3a, #0a0a2a);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 2px solid #33ccff;
+            box-shadow: 0 5px 15px rgba(51, 204, 255, 0.3);
+        }
+
+        body.dark-mode .audio-player {
+            background: linear-gradient(135deg, #222, #000);
+            border: 2px solid #33ff99;
+        }
+
+        .audio-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .audio-title {
+            color: #ffcc33;
+            font-size: 1.3rem;
+            margin: 0;
+            font-family: 'Padauk', 'Myanmar Text', sans-serif;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .audio-btn {
+            background: #ff3366;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .audio-btn:hover {
+            background: #ff0044;
+            transform: scale(1.1);
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #33ff99;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #33ccff;
+            cursor: pointer;
+        }
+
+        .volume-icon {
+            color: #33ff99;
+            font-size: 1.2rem;
+        }
+
+        .progress-container {
+            margin-top: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: linear-gradient(to right, #33ccff, #33ff99);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .progress-bar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ff3366;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            color: #33ccff;
+            font-size: 0.9rem;
+        }
+
+        .reader-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #33ccff;
+            padding-bottom: 1rem;
+        }
+
+        body.dark-mode .reader-header {
+            border-bottom: 2px solid #33ff99;
+        }
+
+        .reader-title {
+            color: #ffcc33;
+            font-size: 2.2rem;
+            font-family: 'Padauk', 'Myanmar Text', sans-serif;
+        }
+
+        .reader-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reader-font-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem;
+            border-radius: 20px;
+        }
+
+        .reader-font-btn {
+            background: #33ff99;
+            color: #0a0a2a;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .reader-font-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .reader-font-btn.active {
+            background: #33ccff;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .close-reader {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: #ff3366;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s;
+        }
+
+        .close-reader:hover {
+            background: #ff0044;
+            transform: rotate(90deg);
+        }
+
+        .reader-content {
+            line-height: 2.0;
+            font-size: 1.3rem;
+            color: #f0f0f0;
+            max-width: 100%;
+            margin: 0;
+            padding: 25px;
+            background: rgba(20, 20, 50, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(51, 204, 255, 0.3);
+            white-space: pre-line;
+            font-family: 'Padauk', 'Myanmar Text', sans-serif;
+            transition: font-size 0.3s;
+        }
+
+        body.dark-mode .reader-content {
+            background: rgba(30, 30, 30, 0.7);
+            border: 1px solid rgba(51, 255, 153, 0.3);
+        }
+
+        /* Font size classes */
+        .font-small { font-size: 1.1rem; line-height: 1.8; }
+        .font-medium { font-size: 1.3rem; line-height: 2.0; }
+        .font-large { font-size: 1.6rem; line-height: 2.2; }
+        .font-xlarge { font-size: 1.8rem; line-height: 2.4; }
+
+        /* Search Results */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(20, 20, 50, 0.95);
+            border-radius: 0 0 15px 15px;
+            z-index: 10;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid #33ccff;
+        }
+
+        body.dark-mode .search-results {
+            background: rgba(0, 0, 0, 0.98);
+            border: 1px solid #33ff99;
+        }
+
+        .search-result-item {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-result-item:hover {
+            background: rgba(51, 204, 255, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .content {
+                width: 100%;
+            }
+            
+            .books-container {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+            
+            .search-container {
+                width: 100%;
+                max-width: none;
+                order: 3;
+                margin-top: 1rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .authors-menu, .favorite-books-menu {
+                width: 100%;
+                right: -100%;
+                left: -100%;
+            }
+            
+            .content-title {
+                font-size: 2rem;
+            }
+            
+            .categories-container {
+                justify-content: center;
+            }
+            
+            .category-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .favorite-menu-btn {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        /* Particle Effects */
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #33ccff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .magic-text {
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #33ff99;
+            color: #0a0a2a;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Empty Favorite Message */
+        .empty-favorite {
+            text-align: center;
+            padding: 2rem;
+            color: #ffcc33;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">卍 ⁹² ᴹⁱˢᵗᵃᵏᵉ 卍</div>
+        <div class="welcome-text" id="welcomeText"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">卍 ⁹² ᴹⁱˢᵗᵃᵏᵉ 卍</div>
+        <div class="header-controls">
+            <button class="favorite-menu-btn" id="favoriteMenuBtn">
+                <i class="fas fa-heart"></i> အနှစ်သက်ဆုံးစာအုပ်များ
+            </button>
+            <div class="search-container">
+                <i class="fas fa-search" style="color: #33ccff; margin-right: 10px;"></i>
+                <input type="text" class="search-bar" id="searchBar" placeholder="စာအုပ်များ သို့မဟုတ် စာရေးဆရာများ ရှာဖွေပါ...">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <button class="theme-btn" id="themeBtn" title="ညဖက်မုဒ်">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="menu-btn" id="menuBtn">
+                <i class="fas fa-user-pen"></i> စာရေးဆရာများ
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container" id="mainContainer" style="display: none;">
+        <!-- Main Content -->
+        <div class="content">
+            <div class="content-header">
+                <h1 class="content-title">စာကြည့်တိုက်</h1>
+                <div class="font-controls">
+                    <span style="color: #33ccff; margin-right: 5px;">စာလုံးအရွယ်အစား:</span>
+                    <button class="font-btn" id="fontSmall" title="သေးငယ်">က</button>
+                    <button class="font-btn active" id="fontMedium" title="အလတ်စား">က</button>
+                    <button class="font-btn" id="fontLarge" title="ကြီးမား">က</button>
+                    <button class="font-btn" id="fontXLarge" title="အကြီးကြီး">က</button>
+                </div>
+            </div>
+
+            <!-- Category Buttons -->
+            <div class="categories-container" id="categoriesContainer">
+                <button class="category-btn active" data-category="all">စာအုပ်များအားလုံး</button>
+                <button class="category-btn" data-category="buddhist">ဗုဒ္ဓစာပေများ</button>
+                <button class="category-btn" data-category="poetry">ကဗျာများ</button>
+                <button class="category-btn" data-category="novel">ဝတ္ထုများ</button>
+                <button class="category-btn" data-category="humor">ဟာသများ</button>
+                <button class="category-btn" data-category="knowledge">ဗဟုသုတ</button>
+            </div>
+
+            <!-- Books Grid -->
+            <div class="books-container" id="booksContainer">
+                <!-- Book cards will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorite Books Menu - Left Sidebar -->
+    <div class="favorite-books-menu" id="favoriteBooksMenu">
+        <div class="favorite-books-header">
+            <h2>အနှစ်သက်ဆုံးစာအုပ်များ</h2>
+            <button class="close-favorite-menu" id="closeFavoriteMenu">&times;</button>
+        </div>
+        <ul class="favorite-books-list" id="favoriteBooksList">
+            <!-- Favorite books will be loaded here -->
+        </ul>
+    </div>
+
+    <!-- Authors Menu -->
+    <div class="authors-menu" id="authorsMenu">
+        <div class="authors-header">
+            <h2>စာရေးဆရာများ</h2>
+            <button class="close-menu" id="closeMenu">&times;</button>
+        </div>
+        <ul class="authors-list" id="authorsList">
+            <!-- Authors will be loaded here -->
+        </ul>
+    </div>
+
+    <!-- Reader View - FULL SCREEN with Audio Player -->
+    <div class="reader-view" id="readerView">
+        <div class="reader-container">
+            <!-- Audio Player -->
+            <div class="audio-player" id="audioPlayer">
+                <div class="audio-info">
+                    <h3 class="audio-title" id="audioTitle">စာဖတ်သံ</h3>
+                    <div class="audio-controls">
+                        <button class="audio-btn" id="playPauseBtn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="audio-btn" id="stopBtn">
+                            <i class="fas fa-stop"></i>
+                        </button>
+                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
+                        <span class="volume-icon"><i class="fas fa-volume-up"></i></span>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <input type="range" class="progress-bar" id="progressBar" min="0" max="100" value="0">
+                    <div class="time-display">
+                        <span id="currentTime">0:00</span> / <span id="durationTime">0:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Content -->
+            <div class="reader-header">
+                <h2 class="reader-title" id="readerTitle">စာအုပ်အမည်</h2>
+                <div class="reader-controls">
+                    <div class="reader-font-controls">
+                        <button class="reader-font-btn" id="readerFontSmall" title="စာလုံးသေး">က</button>
+                        <button class="reader-font-btn active" id="readerFontMedium" title="စာလုံးအလတ်">က</button>
+                        <button class="reader-font-btn" id="readerFontLarge" title="စာလုံးကြီး">က</button>
+                    </div>
+                </div>
+            </div>
+            <div class="reader-content font-medium" id="readerContent">
+                <!-- Book content will be loaded here -->
+            </div>
+            <button class="close-reader" id="closeReader">&times;</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // =============================================
+        // စာအုပ်ကဏ္ဍများအတွက် ဒေတာ
+        // =============================================
+        const libraryData = {
+            books: [
+                // ဗုဒ္ဓစာပေများ (Buddhist Literature - 10 books)
+                {
+                    id: 1,
+                    title: "မေတ္တာသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    // Google Drive audio link ဥပမာ
+		    audio: "audio-1.mp3",
+                    content: `☸ ယဿာနုဘာဝတော ယက္ခာ နေဝ ဒဿေန္တိ ဘီသနံ ယဉှိစေဝါနုယုဉ္စန္တော ရတ္တိန္ဒိဝ မတန္ဒိတော 
+☸ သုခံ သုပတိ သုတ္တောစ ပါပံ ကိဉ္စိ န ပဿတိ ဧဝမာဒိ ကုဏူပေတံ ပရိတ္တံ တံ ဘဏာမဟေ။
+☸ ကရဏီယ မတ္ထ ကုသလေန ယန္တ သန္တံ ပဒံ အဘိသမစ္စ သက္ကော ဥဇူစ သုဟုဇူစ သုဝစော စဿ မုဒု အနတိမာနီ။
+☸ သန္တုဿကော စ သုဘရော စ အပ္ပကိစ္စောစ သလ္လဟုကဝုတ္တိ သန္တိန္ဒြိယောစ နိပကောစ အပ္ပဂဗ္ဘော ကုလေသွ နနုဂိဒ္ဓေါ။
+☸ နစ ခုဒ္ဒ မာစရေ ကိဉ္စိ ယေနဝိညူ ပရေ ဥပဝဒေယျုံ သုခိနော ဝ ခေမိနော ဟောန္တု သဗ္ဗသတ္တာ ဘဝန္တု သုခိတတ္တာ။
+☸ ယေ ကေစိ ပါဏဘူတတ္ထိ တသာဝါ ထာဝရာဝ နဝသေသာ ဒီဃာဝါ ယေဝ မဟန္တာ မဇ္ဈိမာ ရဿကာ အဏုကထူလာ။
+☸ ဒိဋ္ဌာ ဝါယေဝ အဒိဋ္ဌာ ယေဝ ဒူရေ ဝသန္တိ အဝိဒူရေ ဘူတာဝ သမ္ဘဝေသီဝ သဗ္ဗသတ္တာ ဘဝန္တု သုခိတတ္တာ။
+☸ နပရော ပရံ နိကုဗ္ဗေထ နာတိမညေထ ကတ္ထစိ နကိဉ္စိ ဗျာရောသနာ ပဋိဃသည နာညမညဿ ဒုက္ခမိစ္ဆေယျ။
+☸ မာတာ ယထာ နိယံ ပုတ္တ မာယုသာ ဧကပုတ္တ မနုရက္ခေ ဧဝမ္ပိ သဗ္ဗဘူတေသု မာနသံ ဘာဝယေ အပရိမာဏံ။
+☸ မေတ္တဉ္စ သဗ္ဗလောကသ္မိံ မာနသံ ဘာဝယေ အပရိမာဏံ ဥဒ္ဓံ အဓောစ တိရိယဉ္စ အသမ္ဘာဓံ အဝေရ မသပတ္တံ။
+☸ တိဋ္ဌံ စရံ နိသိန္နောဝ သယာနော ယာဝတဿ ဝိတမိဒ္ဓေါ ဧတံ သတိံ အဓိဋ္ဌေယျ ဗြဟ္မ မေတ္တံ ဝိဟာရ မိဓ မာဟု။
+☸  ဒိဋ္ဌိဉ္စ အနုပဂ္ဂမ္မ သီလဝါ ဒဿနေ န သမ္ပန္နော ကာမေသု ဝိနယ ဂေဓံ န ဟိ ဇာတုဂ္ဂဗ္ဘ သေယျ ပုန ရေတိ။`
+                },
+                {
+                    id: 2,
+                    title: "ကရဏီယမတ္တသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    audioUrl: "", // မရှိလျှင်ဗလာ
+                    content: `ကရဏီယမတ္တသုတ်
+
+အပ္ပမာဒေါ အမတံ ပဒံ၊ ပမာဒေါ မစ္စုနော ပဒံ။
+အပ္ပမတ္တာ န မီယန္တိ၊ ယေ ပမတ္တာ ယထာ မတာ။
+
+ဧဝံ ဝိသေသတော ဉတွာ၊ အပ္ပမာဒေါ အပ္ပမာဒေ။
+အရိယာနံ ဂေါစရေ ရမိန္တိ၊ သမ္မာဗောဓိယ အနုတ္တရေ။
+
+တေဇနာ ပညာဝန္တာ၊ သမ္မာသမာဓိ သမ္မာဒိဋ္ဌိကာ။
+ဝိဟရန္တိ သုခေန၊ သဗ္ဗဒုက္ခာ ပမုစ္စရေ။`
+                },
+                {
+                    id: 3,
+                    title: "မောင်္ဂလသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    content: `မောင်္ဂလသုတ်
+
+အဋ္ဌာနံ စရေယျာစိ၊ ဒေဝတာ လောကသ္မိံ။
+ဒေသေတွာ မေဂ္ဂဟံ ပဉှံ၊ ပုစ္ဆိ မင်္ဂလမုတ္တမံ။
+
+ဘုတ္တိန္ဒြိယော စ ဘဝံ၊ အရိယသာဝကော စ။
+သုတံ စ ယောနိသော မနသိကာရော၊ ဧတမ္ပိ မင်္ဂလံ။
+
+တပ္ပေါ စ ဗြဟ္မစရိယဉ္စ၊ အရိယသစ္စာန ဒဿနံ။
+နိဗ္ဗာနသစ္စံ ကိရိယာ၊ ဧတမ္ပိ မင်္ဂလံ။`
+                },
+                {
+                    id: 4,
+                    title: "ရတ္တနသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    content: `ရတ္တနသုတ်
+
+ယာနီဓ ဘူတာနိ အဂ္ဂတ္ထာ၊ သဗ္ဗေ ဝန္တု သုခိတတ္တိနော။
+သဗ္ဗေ ဘူတာ သုခိတတ္တာ ဟောန္တု၊ သဗ္ဗေ သန္တု နိရာမာယာ။
+
+ရတ္တနံ ပုရတ္ထာ သမန္တာ၊ တထာဂတော အနုတ္တရံ။
+ဧတေန သစ္စဝဇ္ဇေန၊ သောတ္ထိ ဟောတု သဗ္ဗဒါ။
+
+ရတ္တနံ ဓမ္မံ သမန္တာ၊ သမတိမာနံ အနုတ္တရံ။
+ဧတေန သစ္စဝဇ္ဇေန၊ သောတ္ထိ ဟောတု သဗ္ဗဒါ။`
+                },
+                {
+                    id: 5,
+                    title: "ဓမ္မစက္ခုသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    content: `ဓမ္မစက္ခုသုတ်
+
+ဒုက္ခေ ဉာဏံ၊ ဒုက္ခသမုဒယေ ဉာဏံ၊ ဒုက္ခနိရောဓေ ဉာဏံ၊ ဒုက္ခနိရောဓဂါမိနီယာ ပဋိပဒါယ ဉာဏံ။
+
+ဧတေန သုတ္တေန အနုဗုဒ္ဓေါ ဟောတိ၊ ဧတေန သုတ္တေန အဘိညေယျော ဟောတိ၊ ဧတေန သုတ္တေန ပရိညေယျော ဟောတိ။
+
+အယံ ဝေါ ဘိက္ခဝေ တထာဂတေန ပဋ္ဌမံ ဒေသိတာ ဓမ္မဒေသနာ။
+ဧတံ ဝေါ ဘိက္ခဝေ တထာဂတေန ပဋ္ဌမံ ဒေသိတံ ဓမ္မဒေသနံ။`
+                },
+                {
+                    id: 6,
+                    title: "အပ္ပမာဒသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    content: `အပ္ပမာဒသုတ်
+
+အပ္ပမာဒေါ အမတံ ပဒံ၊ ပမာဒေါ မစ္စုနော ပဒံ။
+အပ္ပမတ္တာ န မီယန္တိ၊ ယေ ပမတ္တာ ယထာ မတာ။
+
+ဧတမာဒိ ဝရံ နာထာ၊ ဧတမာဒိ မဟတ္တနံ။
+ဧတမာဒိ မဟာနုဘာဝံ၊ ဧတမာဒိ မဟာပြဘာဝံ။
+
+ဧတမာဒိ မဟာတေဇံ၊ ဧတမာဒိ မဟာဝိရိယံ။
+ဧတမာဒိ မဟာပညံ၊ ဧတမာဒိ မဟာဝိဘူတိံ။`
+                },
+                {
+                    id: 7,
+                    title: "ဝါနရဟသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    content: `ဝါနရဟသုတ်
+
+ယော စ ဗုဒ္ဓဉ္စ ဓမ္မဉ္စ၊ သံဃဉ္စ သရဏံ ဂတော။
+စတ္တာရိ အရိယသစ္စာနိ၊ သမ္မာပပ္ပဇ္ဇတိ ပဏ္ဍိတော။
+
+ဒုက္ခံ ဒုက္ခသမုပ္ပါဒံ၊ ဒုက္ခနိရောဓံ မဂ္ဂံ စ။
+အဋ္ဌင်္ဂိကံ စ အရိယမဂ္ဂံ၊ သမ္မဒက္ခါတိ ပဏ္ဍိတော။
+
+ဧတေန သစ္စဝဇ္ဇေန၊ သောတ္ထိ ဟောတု သဗ္ဗဒါ။
+သဗ္ဗေ သတ္တာ သုခီ ဟောန္တု၊ သဗ္ဗေ သန္တု နိရာမာယာ။`
+                },
+                {
+                    id: 8,
+                    title: "အာဋာနာဋိယသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    content: `အာဋာနာဋိယသုတ်
+
+ဝန္တေ သဗ္ဗေ သီတိကံ၊ သဗ္ဗေ ဟောန္တု သီတိကံ။
+သဗ္ဗေ ဘာဝန္တု သီတိကံ၊ သဗ္ဗေ ဒေဝါ နုရကွါ စ။
+
+သဗ္ဗေ သတ္တာ သုခီ ဟောန္တု၊ သဗ္ဗေ သန္တု နိရာမာယာ။
+သဗ္ဗေ ဘူတာ စ သဗ္ဗေ သဒါ၊ အဝေရာ သုခဇီဝိနော။
+
+ကတ္တိကံ ဝိပ္ပမုတ္တေန၊ အတ္တနာ သမယမာဂမ္မာ။
+သဗ္ဗေ သတ္တာ ဘဝန္တု၊ အဝေရာ သုခဇီဝိနော။`
+                },
+                {
+                    id: 9,
+                    title: "ဗုဒ္ဓသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    content: `ဗုဒ္ဓသုတ်
+
+ဣတိပိ သော ဘဂဝါ အရဟံ သမ္မာသမ္ဗုဒ္ဓေါ ဝိဇ္ဇာစရဏသမ္ပန္နော သုဂတော လောကဝိဒူ အနုတ္တရော ပုရိသဒမ္မသာရထိ သတ္ထာ ဒေဝမနုဿာနံ ဗုဒ္ဓေါ ဘဂဝါ။
+
+သော ဧဝမ္ပိ မဟာပူရိသော မဟာသမနော မဟာဗြာဟ္မဏော မဟာကရုဏိကော မဟာမိတ္တော မဟာဂရုး မဟာနာထော မဟာပါလေကော မဟာတာရေကော မဟာနာယကော။
+
+သော ဧဝမ္ပိ မဟာပညေါ မဟာဝိဘူတိကော မဟာတေဇဿကော မဟာဝိရိယေါ မဟာသီလဝါ မဟာသမဓိက္ကော မဟာပညဝါ မဟာဝိမုတ္တိကော မဟာဝိမုတ္တိညာဏဒဿနသမ္ပန္နော။`
+                },
+                {
+                    id: 10,
+                    title: "သံဃသုတ်",
+                    author: "ဂေါတမဗုဒ္ဓ",
+                    authorId: 1,
+                    category: "buddhist",
+                    cover: "image-1.png",
+                    content: `သံဃသုတ်
+
+သူပ္ပဋိပဏ္ဏော ဘဂဝတော သာဝကသံဃေါ၊ ဥဇုပဋိပဏ္ဏော ဘဂဝတော သာဝကသံဃေါ၊ ညာယပဋိပဏ္ဏော ဘဂဝတော သာဝကသံဃေါ၊ သာမီစိပဋိပဏ္ဏော ဘဂဝတော သာဝကသံဃေါ။
+
+ယဒိဒံ စတ္တာရိ ပုရိသယုဂါနိ အဋ္ဌ ပုရိသပုဂ္ဂလာ၊ ဧသ ဘဂဝတော သာဝကသံဃေါ။
+
+အဟုနေယျော ပါဟုနေယျော ဒက္ခိဏေယျော အဉ္ဇလိကရဏီယော အနုတ္တရံ ပုညက္ခေတ္တံ လောကဿာ။
+
+ဧတေန သစ္စဝဇ္ဇေန၊ သောတ္ထိ ဟောတု သဗ္ဗဒါ။
+သဗ္ဗေ ဒေဝါ စ မနုဿာ စ၊ သုခီ ဟောန္တု သဗ္ဗဒါ။`
+                },
+
+                // ကဗျာများ (Poetry - 10 books)
+                {
+                    id: 11,
+                    title: "ရွှေပြည်စိုး ကဗျာများ",
+                    author: "ရွှေပြည်စိုး",
+                    authorId: 3,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `ရွှေပြည်စိုး၏ လက်ရွေးစင်ကဗျာများ
+
+ထာဝရအလှ
+ထာဝရအလှကို မြင်နိုင်သူ
+သူ၏စိတ်နှလုံးထဲတွင်
+နေမင်းလ ထွန်းပြောင်သည်။
+
+မြန်မာ့သမိုင်း
+သမိုင်းစာမျက်နှာတွင်
+ရေးထားသည့်စာလုံးတိုင်း
+တိုင်းပြည်၏အတိတ်ကိုပြောသည်။
+
+ကျေးဇူးတော်
+မိဘကျေးဇူးသည်
+မြင့်မြတ်လှသည်
+မိုးကောင်းကင်ထက်ပင်မြင့်သည်။`
+                },
+                {
+                    id: 12,
+                    title: "မင်းသုဝဏ် ကဗျာပေါင်းချုပ်",
+                    author: "မင်းသုဝဏ်",
+                    authorId: 4,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `မင်းသုဝဏ်၏ ထင်ရှားသော ကဗျာများ
+
+ချစ်သူရဲ့ပန်းခြံ
+ချစ်သူရဲ့ပန်းခြံထဲ
+နေ့တိုင်းလာလည်ခဲ့
+ပန်းများနံ့ကြိုင်သည်မှာ
+သူ့ကျေးဇူးကြောင့်ပါ။
+
+လွမ်းသူ့ည
+လွမ်းသူ့ည၌
+လပြည့်ဝန်းက
+ကျွန်တော့်ရင်ခွင်ထဲ
+ငိုသံများဖြင့်ကျနေသည်။
+
+နှင်းဆီပန်း
+နှင်းဆီပန်းလေး
+အလှအပမျိုး
+သူ့ရင်ခွင်ထဲတွင်
+အမြဲပွင့်နေသည်။`
+                },
+                {
+                    id: 13,
+                    title: "ဇော်ဂျီ ကဗျာများ",
+                    author: "ဇော်ဂျီ",
+                    authorId: 5,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `ဇော်ဂျီ၏ နာမည်ကျော်ကဗျာများ
+
+ပုလဲတစ်လုံး
+ပုလဲတစ်လုံးသည်
+ပင်လယ်အောက်မှ
+ငါ၏ရင်ခွင်သို့
+အလှအပယူဆောင်လာသည်။
+
+မိုးကြိုးပစ်
+မိုးကြိုးပစ်သောအခါ
+မိုးကောင်းကင်သည်
+ငါ့စိတ်နှလုံးကို
+တုန်လှုပ်စေသည်။
+
+ကြက်တောင်ရောင်
+ကြက် တောင်ရောင်များ
+နေ့လယ်ကောင်းကင်တွင်
+ငါ့စိတ်ကူးများကို
+ပျံသန်းစေသည်။`
+                },
+                {
+                    id: 14,
+                    title: "မြန်မာ့ရိုးရာ လင်္ကာများ",
+                    author: "ပုဂံခေတ် စာဆိုတော်များ",
+                    authorId: 1,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `ရှေးဟောင်းမြန်မာ့လင်္ကာများ
+
+ရွှေဘုံနိဒါန်း
+ရွှေဘုံနိဒါန်းသည်
+ပုဂံခေတ်ကတည်းက
+မြန်မာ့စာပေ၏
+အရောင်အဝါဖြစ်သည်။
+
+ရတုများ
+ရတုကဗျာများသည်
+ရှေးဘုရင်များ၏
+စိတ်ကူးစိတ်သန်းကို
+ဖော်ပြနေသည်။
+
+လေးချိုးများ
+လေးချိုးကဗျာများသည်
+မြန်မာ့ရိုးရာ
+စာပေ၏အမွေအနှစ်
+တန်ဖိုးကြီးလှသည်။`
+                },
+                {
+                    id: 15,
+                    title: "ခေတ်သစ်ကဗျာများ",
+                    author: "ခေတ်သစ်ကဗျာဆရာများ",
+                    authorId: 4,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `၂၁ရာစု မြန်မာကဗျာများ
+
+နည်းပညာခေတ်
+နည်းပညာခေတ်ကြီးထဲ
+ကဗျာဆရာတို့၏
+စိတ်ကူးများသည်
+အသစ်အဆန်းဖြစ်နေသည်။
+
+မြန်မာပြည်
+မြန်မာပြည်၏အလှ
+တောင်ကုန်းကျေးလက်
+မြို့ပြကျေးရွာ
+ကဗျာထဲပါဝင်သည်။
+
+ချစ်ခြင်းမေတ္တာ
+ချစ်ခြင်းမေတ္တာသည်
+ခေတ်အဆက်ဆက်
+ကဗျာဆရာတို့၏
+အဓိကအကြောင်းအရာ။`
+                },
+                {
+                    id: 16,
+                    title: "ချစ်ကဗျာများ",
+                    author: "ကဗျာဆရာအမျိုးမျိုး",
+                    authorId: 3,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `ချစ်ခြင်းမေတ္တာအကြောင်း ကဗျာများ
+
+ပထမဆုံးချစ်သူ
+ပထမဆုံးချစ်သူ
+ဘဝတစ်လျှောက်လုံး
+အမှတ်တရအဖြစ်
+နှလုံးသားထဲနေသည်။
+
+ခွင့်လွှတ်ခြင်း
+ချစ်သူများအကြား
+ခွင့်လွှတ်ခြင်းသည်
+အချစ်၏အဓိကသော့ချက်
+ပျော်ရွှင်မှု၏လမ်းညွှန်။
+
+အတူတကွ
+အတူတကွရှိနေခြင်း
+ဘဝ၏အချစ်ဆုံးအရာ
+နေ့ရက်တိုင်းသည်
+ပန်းခိုင်လိုလှသည်။`
+                },
+                {
+                    id: 17,
+                    title: "သဘာဝကဗျာများ",
+                    author: "သဘာဝချစ်ကဗျာဆရာများ",
+                    authorId: 5,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `သဘာဝအလှကို ဖွဲ့နွဲ့ထားသော ကဗျာများ
+
+တောတောင်ရေမြေ
+တောတောင်ရေမြေ၏အလှ
+ဘဝကိုအသက်သွင်းသည်
+စိတ်နှလုံးအေးချမ်းစေသည်
+သဘာဝ၏လက်ဆောင်ဖြစ်သည်။
+
+ရာသီဥတု
+နွေဦးကြိုဆိုခြင်း
+မိုးဦးရွာသွန်းခြင်း
+ဆောင်းဦးအေးမြခြင်း
+ရာသီတိုင်းအလှရှိသည်။
+
+ပန်းမန်များ
+ပန်းမန်များ၏အရောင်
+သဘာဝ၏စုတ်ဆေးများ
+ဘဝကိုအလှဆင်သည်
+စိတ်နှလုံးပျော်ရွှင်စေသည်။`
+                },
+                {
+                    id: 18,
+                    title: "ကလေးကဗျာများ",
+                    author: "ကလေးစာပေဆရာများ",
+                    authorId: 7,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `ကလေးများအတွက် ကဗျာများ
+
+စာသင်ခန်း
+စာသင်ခန်းထဲတွင်
+ကလေးများရယ်မောသည်
+ဆရာမကပြောသည်
+ကဗျာများဖတ်ကြစို့။
+
+ကစားကွင်း
+ကစားကွင်းထဲတွင်
+ကလေးများပျော်ရွှင်သည်
+ဘောလုံးကစားသည်
+ကဗျာများဆိုကြသည်။
+
+တိရစ္ဆာန်များ
+ခွေးကြီးဟောင်သည်
+ကြောင်ကလေးဟိန်းသည်
+ငှက်ကလေးများသီချင်းဆိုသည်
+ကလေးများရယ်မောသည်။`
+                },
+                {
+                    id: 19,
+                    title: "ရာသီကဗျာများ",
+                    author: "ရာသီခံစားကဗျာဆရာများ",
+                    authorId: 4,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `ရာသီဥတုအလိုက် ကဗျာများ
+
+နွေဦးပန်းပွင့်
+နွေဦးရာသီ၌
+ပန်းပွင့်များဖူးပွင့်
+သဘာဝအလှတရား
+ကဗျာထဲဝင်လာသည်။
+
+မိုးဦးရွာစဲ
+မိုးဦးရွာစဲသောအခါ
+မြေကြီးအေးမြသည်
+စိမ်းလန်းစိုပြေသည်
+စိတ်နှလုံးအေးချမ်းသည်။
+
+ဆောင်းဦးလေပြေ
+ဆောင်းဦးလေပြေ၌
+အရွက်များကြွေကျ
+ရာသီဥတုအေးမြသည်
+ကဗျာဆရာစပ်သည်။`
+                },
+                {
+                    id: 20,
+                    title: "တိုင်းရင်းသားကဗျာများ",
+                    author: "တိုင်းရင်းသားကဗျာဆရာများ",
+                    authorId: 3,
+                    category: "poetry",
+                    cover: "image-2.png",
+                    content: `မြန်မာနိုင်ငံရှိ တိုင်းရင်းသားများ၏ ကဗျာများ
+
+ရှမ်းရိုးရာ
+ရှမ်းရိုးရာဓလေ့
+တောင်ပေါ်ကျေးရွာ
+ကဗျာဆရာတို့၏
+စိတ်ကူးယဉ်အိပ်မက်။
+
+ကရင်ကျေးလက်
+ကရင်ကျေးလက်ဘဝ
+တောတောင်ထူထပ်
+ကဗျာထဲတွင်ရှင်သန်
+ရိုးရာယဉ်ကျေးမှု။
+
+ချင်းတောင်တန်း
+ချင်းတောင်တန်းအလှ
+မြင့်မားသောတောင်ထိပ်
+ကဗျာဆရာတို့၏
+စိတ်ကူးယဉ်အာရုံ။`
+                },
+
+                // ဝတ္ထုများ (Novels - 10 books)
+                {
+                    id: 21,
+                    title: "မြကလေးဝတ္ထု",
+                    author: "သာဓု",
+                    authorId: 6,
+                    category: "novel",
+                    cover: "image-2.png",
+                    content: `မြကလေး - အခန်း (၁)
+
+မြန်မာ့ကျေးလက်ဘဝ၏ အလှအပကို ရေးဖွဲ့ထားသော စိတ်ဝင်စားဖွယ်ဝတ္ထု။ မြကလေးသည် ကျေးလက်ကျေးရွာလေးတစ်ရွာမှ လူပျိုဖော်ဝင်စ မိန်းကလေးတစ်ဦးဖြစ်သည်။
+
+ကျေးရွာလေးသည် မြစ်ကမ်းပါးတွင် တည်ရှိပြီး လယ်ယာစိုက်ပျိုးရေးကို အဓိကလုပ်ကိုင်ကြသည်။ မြကလေး၏ မိဘများသည် လယ်သမားများဖြစ်ကြသည်။
+
+တစ်နေ့တွင် မြို့ကြီးမှ လာရောက်လည်ပတ်သော လူငယ်တစ်ဦးနှင့် မြကလေးတို့ ဆုံဆည်းမိကြသည်။ ဤဆုံဆည်းမှုသည် နှစ်ဦးစလုံး၏ ဘဝကို ပြောင်းလဲစေခဲ့သည်။
+
+ကျေးလက်နှင့် မြို့ပြယဉ်ကျေးမှုတို့၏ ထိပ်တိုက်တွေ့ဆုံမှု၊ ရိုးရာဓလေ့နှင့် ခေတ်သစ်အတွေးအခေါ်တို့၏ ပဋိပက္ခ၊ ချစ်ခြင်းမေတ္တာ၏ အဓိပ္ပါယ်ဖွင့်ဆိုချက်များကို ဤဝတ္ထုတွင် တွေ့ရမည်ဖြစ်သည်။`
+                },
+                {
+                    id: 22,
+                    title: "ရွှေအိမ်မက်",
+                    author: "မိုးမြေ",
+                    authorId: 7,
+                    category: "novel",
+                    cover: "https://drive.google.com/uc?export=download&id=1xVbd96H78bQ3ER7K1mmcJAvp17o_6K2B",
+                    content: `ရွှေအိမ်မက် - အခန်း (၁)
+
+ဘဝအတွေ့အကြုံများကို ဖွဲ့နွဲ့ထားသော စိတ်ကူးယဉ်ဝတ္ထု။ ရွှေအိမ်မက်သည် လူငယ်တစ်ဦး၏ ဘဝခရီးကို ဖော်ပြထားခြင်းဖြစ်သည်။
+
+ဇာတ်လမ်းသည် ရန်ကုန်မြို့တွင် စတင်သည်။ ဦးအောင်မြင့်သည် အသက် ၂၅ နှစ်အရွယ် လူငယ်တစ်ဦးဖြစ်ပြီး ကွန်ပျူတာပရိုဂရမ်မီးတစ်ဦးဖြစ်သည်။
+
+တစ်ညတွင် ဦးအောင်မြင့်သည် ထူးဆန်းသော အိပ်မက်တစ်ခုကို မက်ခဲ့သည်။ ထိုအိပ်မက်တွင် ရွှေဖြင့်လုပ်ထားသော အိမ်ကြီးတစ်လုံးကို မြင်ခဲ့ရသည်။ ဤအိပ်မက်သည် သူ၏ ဘဝကို အပြောင်းအလဲကြီးစေခဲ့သည်။
+
+အိပ်မက်ထဲမှ ရွှေအိမ်ကို အမှန်တကယ်ရှာဖွေရန် ဦးအောင်မြင့် စတင်ခရီးထွက်ခဲ့သည်။ ဤခရီးစဉ်တွင် သူသည် အမျိုးမျိုးသော လူမျိုးစုများ၊ ယဉ်ကျေးမှုများ၊ စိန်ခေါ်မှုများနှင့် ရင်ဆိုင်ခဲ့ရသည်။
+
+ဤဝတ္ထုသည် အိပ်မက်များ၊ မျှော်လင့်ချက်များနှင့် ဘဝ၏ အဓိပ္ပါယ်ကို ရှာဖွေခြင်းအကြောင်း ဖြစ်သည်။`
+                },
+                {
+                    id: 23,
+                    title: "တောလိုက်မင်းသား",
+                    author: "ရွှေပြည်သာ",
+                    authorId: 8,
+                    category: "novel",
+                    cover: "https://drive.google.com/uc?export=view&id=1xVbd96H78bQ3ER7K1mmcJAvp17o_6K2B",
+                    content: `တောလိုက်မင်းသား - အခန်း (၁)
+
+စွန့်စားခန်းများ၊ လျှို့ဝှက်ဆန်းကြယ်မှုများနှင့် ပြည့်နှက်နေသောဝတ္ထု။ တောလိုက်မင်းသားသည် ရှမ်းပြည်နယ်ရှိ တောနက်ကြီးထဲတွင် ဖြစ်ပျက်သော ဇာတ်လမ်းဖြစ်သည်။
+
+ဦးစိုးမင်းသည် နာမည်ကျော် တောလိုက်သမားတစ်ဦးဖြစ်သည်။ သူသည် ကချင်ပြည်နယ်ရှိ တောအုပ်ကြီးထဲတွင် နေထိုင်ပြီး တောရိုင်းတိရစ္ဆာန်များကို လိုက်လံရှာဖွေလေ့ရှိသည်။
+
+တစ်နေ့တွင် ဦးစိုးမင်းသည် ရွှေရောင်အမွေးရှိသော ကျားသစ်တစ်ကောင်ကို မြင်ခဲ့ရသည်။ ဤကျားသစ်သည် ဒဏ္ဍာရီလာ ကျားသစ်ဖြစ်သည်ဟု ကျေးရွာသားများက ယုံကြည်ကြသည်။
+
+ဦးစိုးမင်းသည် ဤကျားသစ်ကို ရှာဖွေရန် ဆုံးဖြတ်ခဲ့သည်။ ဤရှာဖွေမှုသည် သူ့အား အန္တရာယ်များစွာ၊ လျှို့ဝှက်ချက်များစွာ၊ ရှေးဟောင်းယဉ်ကျေးမှုများစွာနှင့် ရင်ဆိုင်စေခဲ့သည်။
+
+ဤဝတ္ထုသည် သဘာဝ၊ လူနှင့် တိရစ္ဆာန်တို့၏ ဆက်ဆံရေး၊ ရိုးရာယုံကြည်မှုများနှင့် စွန့်စားခန်းများအကြောင်း ဖြစ်သည်။`
+                },
+                {
+                    id: 24,
+                    title: "ပုဂံဘုရင်များ",
+                    author: "သမိုင်းဝါသနာရှင်များ",
+                    authorId: 1,
+                    category: "novel",
+                    cover: "https://drive.google.com/uc?export=view&id=1xVbd96H78bQ3ER7K1mmcJAvp17o_6K2B",
+                    content: `ပုဂံဘုရင်များ - အခန်း (၁)
+
+မြန်မာ့သမိုင်းကို အခြေခံထားသော ဝတ္ထု။ ပုဂံခေတ်ဘုရင်များ၏ ဘဝ၊ အောင်မြင်မှုများနှင့် စိန်ခေါ်မှုများကို ရေးဖွဲ့ထားခြင်းဖြစ်သည်။
+
+အခန်း (၁) တွင် ပုဂံပြည်ကို တည်ထောင်သူ ပျူလူမျိုးများအကြောင်း ဖော်ပြထားသည်။ သူတို့၏ ယဉ်ကျေးမှု၊ ဘာသာရေး၊ စီးပွားရေးနှင့် နိုင်ငံရေးစနစ်များကို ရှင်းပြထားသည်။
+
+ဘုရင်အဉ္စနာသည် ပုဂံပြည်၏ ပထမဆုံးသော အင်အားကြီးဘုရင်ဖြစ်သည်။ သူသည် ပုဂံပြည်ကို တည်ထောင်ပြီး ဗုဒ္ဓဘာသာကို ထွန်းကားစေခဲ့သည်။
+
+ဤဝတ္ထုသည် ပုဂံခေတ်၏ ရွှေရောင်အတိတ်ကို ပြန်လည်ရှင်သန်စေသည်။ ဘုရင်များ၊ စစ်သည်များ၊ သူရဲကောင်းများ၊ စာဆိုတော်များ၊ ဗိသုကာပညာရှင်များ၏ ဇာတ်လမ်းများကို ဖတ်ရှုရမည်ဖြစ်သည်။
+
+သမိုင်းဝတ္ထုဖြစ်သော်လည်း စိတ်ကူးယဉ်မှုများဖြင့် ပြည့်နှက်နေပြီး စာဖတ်သူကို ပုဂံခေတ်သို့ ခေတ္တခဏ ခေါ်ဆောင်သွားမည်ဖြစ်သည်။`
+                },
+                {
+                    id: 25,
+                    title: "မိုးကုပ်စက်ဝိုင်း",
+                    author: "ချစ်ဇာတ်လမ်းဆရာများ",
+                    authorId: 6,
+                    category: "novel",
+                    cover: "https://drive.google.com/uc?export=download&id=1xVbd96H78bQ3ER7K1mmcJAvp17o_6K2B",
+                    content: `မိုးကုပ်စက်ဝိုင်း - အခန်း (၁)
+
+ရင်ခုန်စရာ ချစ်ဇာတ်လမ်းဝတ္ထု။ မိုးကုပ်စက်ဝိုင်းသည် မန္တလေးမြို့နှင့် ရန်ကုန်မြို့တို့တွင် ဖြစ်ပျက်သော ချစ်ဇာတ်လမ်းဖြစ်သည်။
+
+မန္တလေးမြို့မှ မေမြနှင့် ရန်ကုန်မြို့မှ အောင်မင်းတို့၏ ချစ်ဇာတ်လမ်းကို ဤဝတ္ထုတွင် ဖော်ပြထားသည်။ နှစ်ဦးစလုံးသည် အင်တာနက်မှတစ်ဆင့် သိကျွမ်းခဲ့ကြသည်။
+
+မေမြသည် မန္တလေးတက္ကသိုလ်မှ မြန်မာစာပါမောက္ခဖြစ်သည်။ အောင်မင်းသည် ရန်ကုန်မြို့တွင် ဆော့ဖ်ဝဲကုမ္ပဏီတစ်ခု ပိုင်ဆိုင်သော လူငယ်တစ်ဦးဖြစ်သည်။
+
+ခြားနားသော မြို့ပြ၊ ခြားနားသော ပညာရပ်များ၊ ခြားနားသော ဘဝနေနည်းများရှိသော်လည်း နှစ်ဦးစလုံး ချစ်မိသွားကြသည်။ ဤချစ်ခြင်းမေတ္တာသည် စိန်ခေါ်မှုများစွာကို ဖြတ်ကျော်ရမည်ဖြစ်သည်။
+
+ဤဝတ္ထုသည် ခေတ်သစ်မြန်မာလူငယ်များ၏ ချစ်ရေးချစ်ရာ၊ အိမ်ထောင်ရေး၊ မိသားစုနှင့် လူမှုရေးပြဿနာများကို ရိုးသားစွာဖော်ပြထားသည်။`
+                },
+                {
+                    id: 26,
+                    title: "ပင်လယ်ပြင်စွန့်စား",
+                    author: "စွန့်စားခန်းဆရာများ",
+                    authorId: 8,
+                    category: "novel",
+                    cover: "https://drive.google.com/uc?export=view&id=1xVbd96H78bQ3ER7K1mmcJAvp17o_6K2B",
+                    content: `ပင်လယ်ပြင်စွန့်စား - အခန်း (၁)
+
+စွန့်စားခန်းများနှင့် ပြည့်နှက်နေသော ဝတ္ထု။ ပင်လယ်ပြင်စွန့်စားသည် ကပ္ပလီပင်လယ်ပြင်တွင် ဖြစ်ပျက်သော စွန့်စားခန်းဇာတ်လမ်းဖြစ်သည်။
+
+ကပ္ပလီပင်လယ်ပြင်၏ လှိုင်းလုံးကြီးများကြားတွင် ငါးဖမ်းသင်္ဘောတစ်စင်းသည် မုန်တိုင်းကြီးနှင့် ရင်ဆိုင်နေရသည်။ သင်္ဘောပေါ်တွင် လူ ၁၂ ယောက် ရှိသည်။
+
+ဦးအောင်ကြီးသည် ဤသင်္ဘော၏ ကပ္ပတိန်ဖြစ်သည်။ သူသည် ၃၀ နှစ်ကျော် ပင်လယ်ပြင်အတွေ့အကြုံရှိသော ရဲရင့်သူဖြစ်သည်။ သို့သော် ဤမုန်တိုင်းသည် သူတွေ့ဖူးသမျှ အကုန်ထက် ကြီးမားနေသည်။
+
+မုန်တိုင်းကြောင့် သင်္ဘောသည် လမ်းမှားသွားပြီး မသိသောကျွန်းတစ်ခုသို့ ရောက်ရှိသွားသည်။ ဤကျွန်းသည် မြေပုံပေါ်တွင် မရှိသော လျှို့ဝှက်ကျွန်းဖြစ်နေသည်။
+
+ဤဝတ္ထုသည် လူ၏ ဇွဲလုံ့လ၊ ရဲစွမ်းသတ္တိ၊ အသက်ရှင်ရပ်တည်ရေးအတွက် တိုက်ပွဲဝင်မှုများကို ဖော်ပြထားသည်။ ပင်လယ်ပြင်၏ ကြမ်းတမ်းမှု၊ လျှို့ဝှက်ဆန်းကြယ်မှုများနှင့် လူ၏ စိတ်ဓာတ်ကို စမ်းသပ်မှုများကို တွေ့ရမည်ဖြစ်သည်။`
+                },
+                {
+                    id: 27,
+                    title: "အင်တာနက်ခေတ်ချစ်သူ",
+                    author: "ခေတ်သစ်စာရေးဆရာ",
+                    authorId: 7,
+                    category: "novel",
+                    cover: "https://drive.google.com/uc?export=view&id=1xVbd96H78bQ3ER7K1mmcJAvp17o_6K2B",
+                    content: `အင်တာနက်ခေတ်ချစ်သူ - အခန်း (၁)
+
+ခေတ်သစ်နည်းပညာနှင့် ချစ်ခြင်းမေတ္တာကို ပေါင်းစပ်ထားသော ဝတ္ထု။ အင်တာနက်ခေတ်ချစ်သူသည် အွန်လိုင်းချစ်သူများ၏ ဇာတ်လမ်းဖြစ်သည်။
+
+ကိုဇေယျာသည် ရန်ကုန်မြို့မှ ဝဘ်ဒီဇိုင်နာတစ်ဦးဖြစ်သည်။ သူသည် အင်တာနက်ပေါ်တွင် မန္တလေးမြို့မှ မမြင့်မြတ်နှင့် သိကျွမ်းခဲ့သည်။
+
+နှစ်ဦးစလုံးသည် ဆိုရှယ်မီဒီယာပေါ်တွင် စတင်စကားပြောခဲ့ကြသည်။ ပထမတွင် သူငယ်ချင်းအဖြစ် စတင်ခဲ့သော်လည်း တဖြည်းဖြည်း ချစ်သူဖြစ်လာကြသည်။
+
+သို့သော် အင်တာနက်ပေါ်တွင် ချစ်ခြင်းသည် စစ်မှန်မှုရှိပါသလား။ အွန်လိုင်းပေါ်တွင် သိကျွမ်းသူကို အမှန်တကယ် ယုံကြည်နိုင်ပါသလား။ ဤမေးခွန်းများသည် နှစ်ဦးစလုံးအတွက် စိန်ခေါ်မှုများဖြစ်လာသည်။
+
+ဤဝတ္ထုသည် ခေတ်သစ်လူငယ်များ၏ ချစ်ရေးချစ်ရာ၊ အင်တာနက်ယဉ်ကျေးမှု၊ အွန်လိုင်းလုံခြုံရေးနှင့် စစ်မှန်သောဆက်ဆံရေးအကြောင်း ဖြစ်သည်။ နည်းပညာခေတ်တွင် ချစ်ခြင်းမေတ္တာ၏ အဓိပ္ပါယ်ကို ပြန်လည်သတ်မှတ်ထားသည်။`
+                },
+                {
+                    id: 28,
+                    title: "လွတ်လပ်ရေးကဗျာဆရာ",
+                    author: "လွတ်လပ်ရေးခေတ် စာဆိုတော်များ",
+                    authorId: 3,
+                    category: "novel",
+                    cover: "https://drive.google.com/uc?export=view&id=1xVbd96H78bQ3ER7K1mmcJAvp17o_6K2B",
+                    content: `လွတ်လပ်ရေးကဗျာဆရာ - အခန်း (၁)
+
+လွတ်လပ်ရေးကြိုးပမ်းမှုကို ဖော်ကျူးထားသော ဝတ္ထု။ လွတ်လပ်ရေးကဗျာဆရာသည် ကိုလိုနီခေတ်က ကဗျာဆရာတစ်ဦး၏ ဘဝဇာတ်လမ်းဖြစ်သည်။
+
+ဦးသိန်းဖေသည် ၁၉၃၀ ပြည့်နှစ်များက ရန်ကုန်မြို့မှ ကဗျာဆရာတစ်ဦးဖြစ်သည်။ သူသည် လွတ်လပ်ရေးအတွက် ကဗျာများရေးသားပြီး လှုပ်ရှားမှုများတွင် ပါဝင်ခဲ့သည်။
+
+ဗြိတိသျှကိုလိုနီအစိုးရ၏ ဖိနှိပ်မှုများကြားတွင် ဦးသိန်းဖေသည် လွတ်လပ်ရေးကဗျာများကို လျှို့ဝှက်စွာ ရေးသားခဲ့သည်။ သူ၏ ကဗျာများသည် လူထုကြားတွင် လျှို့ဝှက်စွာ ဖြန့်ဝေခံရသည်။
+
+တစ်နေ့တွင် ဦးသိန်းဖေသည် ဗြိတိသျှအစိုးရ၏ ဖမ်းဆီးခြင်းကို ခံရသည်။ သူသည် ထောင်ထဲတွင် နှစ်နှစ်ကြာ အကျဉ်းခံခဲ့ရသည်။ သို့သော် သူ၏ စိတ်ဓာတ်သည် ကျိုးပဲ့ခြင်းမရှိခဲ့ပေ။
+
+ဤဝတ္ထုသည် လွတ်လပ်ရေးအတွက် တိုက်ပွဲဝင်ခဲ့သော ကဗျာဆရာများ၊ စာရေးဆရာများ၊ ပညာတတ်များ၏ အတွေ့အကြုံများကို ဖော်ပြထားသည်။ စာပေဖြင့် နိုင်ငံရေးလှုပ်ရှားမှုပြုခြင်း၊ စာဖြင့်တော်လှန်ခြင်း၊ ကဗျာဖြင့်တိုက်ပွဲဝင်ခြင်းတို့၏ အစွမ်းကို ပြသထားသည်။`
+                },
+                {
+                    id: 29,
+                    title: "မြို့ပြအလုပ်သမား",
+                    author: "လူမှုရေးဝတ္ထုဆရာများ",
+                    authorId: 6,
+                    category: "novel",
+                    cover: "https://drive.google.com/uc?export=view&id=1xVbd96H78bQ3ER7K1mmcJAvp17o_6K2B",
+                    content: `မြို့ပြအလုပ်သမား - အခန်း (၁)
+
+ပြည်သူ့ဘဝအမှန်ကို ရေးဖွဲ့ထားသော ဝတ္ထု။ မြို့ပြအလုပ်သမားသည် ရန်ကုန်မြို့ရှိ စက်ရုံလုပ်သားတစ်ဦး၏ ဘဝဇာတ်လမ်းဖြစ်သည်။
+
+ကိုအောင်သည် ရန်ကုန်မြို့ဆင်ခြေဖုံးရှိ စက်ရုံတစ်ရုံတွင် အလုပ်သမားတစ်ဦးဖြစ်သည်။ သူသည် ကျေးလက်ကျေးရွာမှ မြို့ကြီးသို့ လာရောက်အလုပ်လုပ်ကိုင်သော လူငယ်တစ်ဦးဖြစ်သည်။
+
+စက်ရုံတွင် အလုပ်လုပ်ရသည်မှာ ခက်ခဲသည်။ အလုပ်ချိန်ရှည်သည်။ လစာနည်းသည်။ ဘေးအန္တရာယ်များသည်။ သို့သော် ကျေးလက်ကျေးရွာသို့ ပြန်ရန် ရွေးချယ်ခွင့်မရှိပေ။
+
+ကိုအောင်၏ ဇနီးဖြစ်သူ ဒေါ်မြသည် အိမ်တွင်းမှုကိစ္စများကို လုပ်ကိုင်ပြီး သမီးလေးတစ်ယောက်ကို ပြုစုပျိုးထောင်နေရသည်။ မိသားစု၏ စားဝတ်နေရေးသည် တင်းကျပ်နေသည်။
+
+ဤဝတ္ထုသည် မြို့ပြအလုပ်သမားများ၏ ဘဝ၊ စိန်ခေါ်မှုများ၊ မျှော်လင့်ချက်များကို ရိုးသားစွာဖော်ပြထားသည်။ ခေတ်သစ်မြန်မာနိုင်ငံ၏ စက်မှုလုပ်ငန်းဖွံ့ဖြိုးရေး၊ လူမှုရေးပြောင်းလဲမှုများ၊ ကျေးလက်မှမြို့ပြသို့ ရွှေ့ပြောင်းနေထိုင်မှုများကို လေ့လာရမည်ဖြစ်သည်။`
+                },
+                {
+                    id: 30,
+                    title: "ရွှေရောင်အနာဂတ်",
+                    author: "ခံစားချက်ပြည့် စာရေးဆရာ",
+                    authorId: 7,
+                    category: "novel",
+                    cover: "https://drive.google.com/uc?export=view&id=1xVbd96H78bQ3ER7K1mmcJAvp17o_6K2B",
+                    content: `ရွှေရောင်အနာဂတ် - အခန်း (၁)
+
+ခံစားချက်များကို နက်နက်ရှိုင်းရှိုင်း ဖော်ကျူးထားသော ဝတ္ထု။ ရွှေရောင်အနာဂတ်သည် လူငယ်တစ်ဦး၏ ဘဝခရီးကို ရေးဖွဲ့ထားခြင်းဖြစ်သည်။
+
+မြန်မာနိုင်ငံ၏ အနာဂတ်သည် ရွှေရောင်ဖြစ်သည်။ ဤဝတ္ထုသည် မြန်မာလူငယ်များ၏ အနာဂတ်အိပ်မက်များ၊ မျှော်လင့်ချက်များ၊ စိန်ခေါ်မှုများကို ဖော်ပြထားသည်။
+
+ကိုမျိုးမင်းသည် ရန်ကုန်တက္ကသိုလ်မှ ဘွဲ့ရပြီးစ လူငယ်တစ်ဦးဖြစ်သည်။ သူသည် မြန်မာနိုင်ငံ၏ အနာဂတ်အတွက် စိတ်အားထက်သန်သည်။
+
+သို့သော် အလုပ်အကိုင်ရှားပါးမှု၊ စီးပွားရေးခက်ခဲမှု၊ လူမှုရေးပြဿနာများကြောင့် ကိုမျိုးမင်း၏ အိပ်မက်များသည် အန္တရာယ်ကျရောက်နေသည်။ သူသည် နိုင်ငံခြားသို့ သွားရောက်အလုပ်လုပ်ရန် စဉ်းစားနေရသည်။
+
+ဤဝတ္ထုသည် မြန်မာလူငယ်များ၏ ရွေးချယ်မှုများ၊ စိန်ခေါ်မှုများ၊ အောင်မြင်မှုများကို ဖော်ပြထားသည်။ နိုင်ငံခြားသို့ ထွက်ခွာခြင်း၊ နိုင်ငံတွင်းတွင် ကျန်ရှိခြင်း၊ မိသားစု၊ ချစ်သူ၊ မိတ်ဆွေများနှင့် ဆက်ဆံရေးများကို လေ့လာရမည်ဖြစ်သည်။
+
+ဘဝ၊ ချစ်ခြင်း၊ ဝမ်းနည်းခြင်း၊ ပျော်ရွှင်ခြင်း၊ အောင်မြင်ခြင်း၊ ရှုံးနိမ့်ခြင်းများအကြောင်း စိတ်လှုပ်ရှားဖွယ်ဝတ္ထုဖြစ်သည်။`
+                },
+                // ဟာသများ (Humor - 10 books)
+                {
+                    id: 31,
+                    title: "ဥာဏ်ကြီးရှင် ဟာသပုံပြင်များ",
+                    author: "ဥာဏ်ကြီးရှင်",
+                    authorId: 9,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `ဥာဏ်ကြီးရှင်၏ ရယ်စရာကောင်းသော ပုံပြင်များ
+
+ပျော်ရွှင်ဖွယ် ဇာတ်လမ်းများ
+
+၁။ စာမေးပွဲနီးပြီ
+ကျောင်းသားတစ်ယောက် စာမေးပွဲနီးပြီဆိုတော့
+ဆရာကို မေးလိုက်တယ်
+"ဆရာရေ၊ စာမေးပွဲမှာ ဘာတွေမေးမှာလဲဗျ"
+ဆရာက ပြန်ဖြတယ်
+"ငါသိရင် ငါဖြေပြီးသားပဲကွာ"
+
+၂။ ဖုန်းအသစ်
+လူတစ်ယောက် ဖုန်းအသစ်ဝယ်တယ်
+ဆိုင်သားကို မေးတယ်
+"ဒီဖုန်းက ဘယ်လောက်ဝေးဝေးဆက်လို့ရလဲ"
+ဆိုင်သားက ဖြတယ်
+"ကမ္ဘာကြီးဘယ်လောက်ဝေးသလဲ ဒီထက်ပိုဝေးတဲ့နေရာဆက်လို့ရတယ်ကွာ"
+
+၃။ အလှူခံ
+ဘုန်းကြီးတစ်ပါး အလှူခံနေတယ်
+လူတစ်ယောက်က ထမင်းအိုးကြီးနဲ့လှူတယ်
+ဘုန်းကြီးက မေးတယ်
+"ဒီထမင်းဘယ်လောက်ဟင်း?"
+လူက ဖြတယ်
+"ဘုန်းကြီးဘုရား မဟင်းပါဘူး၊ ထမင် းချည်းပါဘုရား"
+
+၄။ ဆေးခန်း
+လူနာတစ်ယောက် ဆရာဝန်ဆီသွားတယ်
+"ဆရာကြီး၊ တစ်ခါထိုင်လိုက်ရင် မျက်လုံးပြာတယ်"
+ဆရာဝန်က စမ်းသပ်ပြီးပြောတယ်
+"ကောင်းပြီ၊ နောက်တစ်ခါ ထိုင်တဲ့အခါ မျက်စိမှိတ်ထိုင်ပါ"
+
+၅။ မုန့်ဆိုင်
+လူတစ်ယောက် မုန့်ဆိုင်သွားတယ်
+"မုန့်ဘယ်လောက်လဲ?"
+ဆိုင်ရှင်က "၅၀၀ ပါ"
+"ဒါဆို နှစ်ထည်ပေးပါ"
+"ဒါပေမယ့် မုန့်တစ်ထည်ပဲ ကျန်ပါတယ်"
+"ဒါဆို ကျွန်တော် မဝယ်တော့ပါဘူး"`
+                },
+                {
+                    id: 32,
+                    title: "ကြောင်နှင့်ကြွက် ဟာသဇာတ်လမ်းများ",
+                    author: "ဟာသစာရေးဆရာများ",
+                    authorId: 9,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `ကြောင်နှင့်ကြွက်၏ ရယ်စရာကောင်းသော ဇာတ်လမ်းများ
+
+၁။ မိတ်ဆွေဖွဲ့
+ကြောင်က ကြွက်ကို မိတ်ဆွေဖွဲ့ဖို့ ပြောတယ်
+ကြွက်က စိတ်မချလို့ ငြင်းတယ်
+ကြောင်က ပြောတယ် "ငါက အခု သက်သတ်လွတ်စားနေပြီ"
+ကြွက်က ပြန်ပြောတယ် "ဒါဆို ငါ့ကို ဘာလို့ စားချင်တဲ့အကြောင်းပြောနေတာလဲ"
+
+၂။ ကြောင်အသစ်
+ကြောင်အသစ်တစ်ကောင် အိမ်ထဲရောက်လာတယ်
+ကြောင်ဟောင်းက မေးတယ် "မင်း ဘယ်ကလာတာလဲ"
+ကြောင်အသစ်က "ကျွန်တော် နတ်ရွာစံပြီး ပြန်လာတာ"
+ကြောင်ဟောင်းက "ဟုတ်လား၊ နတ်ရွာမှာ ကြွက်တွေများလား"
+ကြောင်အသစ် "များတာပေါ့၊ ဒါပေမယ့် ကျွန်တော် မစားရဘူး"
+"ဘာလို့လဲ"
+"ကျွန်တော် သက်သတ်လွတ်စားလို့"
+
+၃။ ကြွက်ညာသံ
+ကြွက်တစ်ကောင် ညဘက်ဆူညံစွာအော်နေတယ်
+ကြောင်ကလာပြီးမေးတယ် "မင်း ဘာဖြစ်နေတာလဲ"
+ကြွက်က "ကျွန်တော် အားကစားလုပ်နေတာ"
+ကြောင်က "ဘာအားကစားလဲ"
+ကြွက်က "ဒိုင်ယာလွတ်နေတာကို အော်နေတာ"
+
+၄။ သင်ခန်းစာ
+ကြောင်က ကြွက်ကို သင်ခန်းစာပေးနေတယ်
+"ကြွက်၊ မင်းသိထားရမှာက ကြောင်ဆိုတာ ကြွက်ရဲ့ရန်သူ"
+ကြွက်က ပြန်မေးတယ် "ဒါဆို ကြောင်ဆိုတာ ကြွက်ရဲ့မိတ်ဆွေလား"
+"မဟုတ်ဘူး၊ ရန်သူ"
+"ဒါဆို ကျွန်တော်တို့ ဘာလို့စကားပြောနေရတာလဲ"
+
+၅။ စာမေးပွဲ
+ကြောင်က ကြွက်ကို စာမေးပွဲဖြေခိုင်းတယ်
+မေးခွန်း - "ကြောင်ဆိုတာ ဘာလဲ"
+ကြွက် - "ကြောင်ဆိုတာ ကြွက်ရဲ့ရန်သူ"
+ကြောင် - "မှန်ပါတယ်၊ နောက်မေးခွန်း - ကြွက်ဆိုတာ ဘာလဲ"
+ကြွက် - "ကြွက်ဆိုတာ ကြောင်ရဲ့မုန့်"
+ကြောင် - "အမှတ်ပြည့်ရပြီ"`
+                },
+                {
+                    id: 33,
+                    title: "ကျေးရွာဟာသများ",
+                    author: "ကျေးလက်ဟာသစာရေးဆရာ",
+                    authorId: 10,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `ကျေးလက်ကျေးရွာမှ ရယ်စရာကောင်းသော ဇာတ်လမ်းများ
+
+၁။ လယ်သမား
+လယ်သမားတစ်ယောက် ဆရာဝန်ဆီသွားတယ်
+"ဆရာ၊ ကျွန်တော် နားမကြားဘူး"
+ဆရာဝန်က နားကို စမ်းသပ်ကြည့်ပြီးပြောတယ်
+"သင့်နားထဲမှာ ပဲစေ့တစ်စေ့ဝင်နေတယ်"
+လယ်သမား "ဘယ်လိုပြောတာလဲဆရာ၊ ကျွန်တော် နားမကြားဘူး"
+
+၂။ ကျေးလက်လူကြီး
+ကျေးလက်လူကြီးတစ်ယောက် မြို့ကြီးကိုရောက်တယ်
+လူကြီးက မိုဘိုင်းဖုန်းကြည့်ပြီး မေးတယ်
+"ဒီဖုန်းလေးက ဘယ်လောက်ဆက်လို့ရလဲကွယ်"
+မြို့သားက "တစ်ကမ္ဘာလုံးဆက်လို့ရပါတယ်"
+လူကြီး "အောင်မြင်ပါတယ်ကွယ်၊ ဒါဆို ကျွန်တော် နတ်ရွာကို ဖုန်းဆက်ချင်တယ်"
+
+၃။ ဆေးမြီးတို
+ကျေးရွာလူကြီးတစ်ယောက် ဆေးမြီးတိုတွေသိချင်တယ်
+သူကမေးတယ် "ခေါင်းကိုက်ရင် ဘာလုပ်ရမလဲ"
+ကျေးရွာဆရာက ပြောတယ် "ပန်းသီးစားပါ"
+"ဗိုက်အောင့်ရင်"
+"ပန်းသီးစားပါ"
+"ခြေထောက်နာရင်"
+"ပန်းသီးစားပါ"
+လူကြီးက မေးတယ် "ပန်းသီးက ဘာအကျိုးကျေးဇူးရှိလို့လဲ"
+ဆရာ "ပန်းသီးစားရင် ဆရာဝန်ဆီသွားစရာမလိုဘူးကွာ"
+
+၄။ ကျေးလက်စကား
+မြို့သားတစ်ယောက် ကျေးရွာသွားတယ်
+ကျေးရွာသားတစ်ယောက်ကိုမေးတယ်
+"ဒီကျေးရွာမှာ ဘာတွေရှိလဲ"
+"ကျေးလက်ပါ၊ မြို့မှာတော့ ဘာရှိလဲ"
+"မြို့မှာ အဆောက်အဦတွေ၊ ကားတွေ၊ လူအများကြီးရှိတယ်"
+"ကျေးလက်မှာတော့ ငါတို့ စိတ်ချမ်းသာမှုရှိတယ်"
+
+၅။ ရွာပေါင်းကူး
+လယ်သမားတစ်ယောက် မြစ်ကူးဖို့လှေငှားတယ်
+လှေထိုးသမားက မေးတယ် "မင်းက ဘယ်သူလဲ"
+လယ်သမား "ကျွန်တော်က လယ်သမား"
+လှေထိုးသမား "မင်းအလုပ်က ဘာလဲ"
+လယ်သမား "စပါးစိုက်တယ်"
+လှေထိုးသမား "ဒါဆို မင်းကို မကူးပေးဘူး"
+"ဘာလို့လဲ"
+"မင်းက လယ်သမားဆိုတော့ လှေထဲမှာ စပါးတွေချပြီး လယ်လုပ်မှာစိုးလို့"`
+                },
+                {
+                    id: 34,
+                    title: "မြို့ပြဟာသများ",
+                    author: "မြို့ပြဟာသစာရေးဆရာ",
+                    authorId: 9,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1514897575457-c4db467cf78e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `မြို့ပြဘဝမှ ရယ်စရာကောင်းသော ဇာတ်လမ်းများ
+
+၁။ ဘတ်စ်ကား
+ဘတ်စ်ကားပေါ်မှာ လူငယ်တစ်ယောက် အော်နေတယ်
+"ဒီကားက ဘယ်ကိုသွားတာလဲ"
+ယာဉ်မောင်းက "မန္တလေးကိုသွားတယ်"
+လူငယ် "ဒါဆို ကျွန်တော် ဆင်းချင်တယ်"
+ယာဉ်မောင်း "ဘာလို့လဲ"
+လူငယ် "ကျွန်တော် ရန်ကုန်ကိုသွားမှာ"
+
+၂။ ဈေးဝယ်
+ဈေးဝယ်စင်တာမှာ မိန်းမတစ်ယောက် ဈေးဆိုင်ခန်းပတ်ပြီးကြည့်နေတယ်
+ဈေးသည်က မေးတယ် "ဘာလိုချင်လဲမမ"
+မိန်းမ "ကျွန်မရှာနေတာက တစ်ခုခု"
+ဈေးသည် "ဘာတစ်ခုခုလဲမမ"
+မိန်းမ "ကျွန်မလည်း မသိဘူး၊ မြင်ရင်သိမယ်"
+
+၂။ အင်တာနက်
+ဖေဖေ "မင်း ဘာလုပ်နေတာလဲ"
+သား "အင်တာနက်သုံးနေတာ"
+ဖေဖေ "အင် တာနက်ဆိုတာ ဘာလဲ"
+သား "ဒီကနေ ကမ္ဘာကြီးကိုဆက်သွယ်လို့ရတယ်"
+ဖေဖေ "ဟုတ်လား၊ ဒါဆို အင်တာနက်ကနေ ညနေစာတွေကို ယူလာပေးပါ"
+
+၄။ ရုံးတက်
+ရုံးဝန်ထမ်းတစ်ယောက် မနက်ခင်းရုံးရောက်တယ်
+မိတ်ဆွေ "မင်း ဘာလို့ ဒီလောက်စောစောလာတာလဲ"
+ဝန်ထမ်း "ကျွန်တော် အလုပ်များလို့"
+မိတ်ဆွေ "အလုပ်များရင် နောက်ကျမှလာရမှာပေါ့"
+ဝန်ထမ်း "မဟုတ်ဘူး၊ အလုပ်များတော့ အိပ်ရာထဖို့တောင် အချိန်မရှိဘူး"
+
+၅။ မိုဘိုင်းဖုန်း
+ဖုန်းဆိုင်မှာ ဖေဖေနဲ့သားတက်
+ဖေဖေ "ဒီဖုန်းက ဘာလုပ်လို့ရလဲ"
+ဆိုင်ရှင် "ဒီဖုန်း က ဖုန်းခေါ်လို့ရ၊ မက်ဆေ့ချ်ပို့လို့ရ၊ အင်တာနက်သုံးလို့ရ"
+ဖေဖေ "ဒါဆို ဘာလုပ်လို့မရလဲ"
+ဆိုင်ရှင် "မနက်မိုးလင်းရင် နှိုးမပေးနိုင်ဘူး"
+ဖေဖေ "ဒါဆို ကျွန်တော်မဝယ်တော့ဘူး"`
+                },
+                {
+                    id: 35,
+                    title: "ရဲတွင်းဟာသများ",
+                    author: "ရဲတွင်းဟာသစာရေးဆရာ",
+                    authorId: 10,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `ဘုန်းကြီးကျောင်းနှင့် ရဲတွင်းမှ ရယ်စရာကောင်းသော ဇာတ်လမ်းများ
+
+၁။ တရားဟော
+ဘုန်းကြီးက တရားဟောနေတယ်
+"လူတွေ ဘဝမှာ ငွေကြေးတွေကို အရမ်းလိုက်စားကြတယ်"
+ဘုန်းကြီးဆက်ပြောတယ်
+"ငွေကြေးဆိုတာ ဘဝရဲ့အရာအားလုံးမဟုတ်ဘူး"
+ဒီတော့ ဘုန်းကြီးက မေးတယ်
+"ငွေကြေးက ဘဝရဲ့ဘာလဲဆိုတာ ဘယ်သူသိလဲ"
+ဒကာတစ်ယောက် လက်ထောင်ပြီး ပြောတယ်
+"ဘုန်းကြီးဘုရား၊ ငွေကြေးက ဘဝရဲ့ကျန်တဲ့အရာအားလုံးပါဘုရား"
+
+၂။ ဆွမ်းခံ
+ဘုန်းကြီးတစ်ပါး ဆွမ်းခံထွက်တယ်
+အိမ်တစ်အိမ်မှာ ဆွမ်းကပ်တယ်
+အိမ်ရှင်က မေးတယ် "ဘုန်းကြီးဘုရား၊ ဘုန်းကြီးတွေ ဘာကြောင့်ဆွမ်းခံရတာလဲ"
+ဘုန်းကြီးက ပြန်မေးတယ် "မင်းတို့ ဘာကြောင့်အလုပ်လုပ်ရတာလဲ"
+အိမ်ရှင် "ပိုက်ဆံရဖို့ပေါ့"
+ဘုန်းကြီး "ငါတို့လည်း ထမင်းရဖို့ပေါ့"
+
+၂။ လူသစ်
+ဘုန်းကြီးကျောင်းကို လူသစ်တစ်ယောက်ရောက်လာတယ်
+ကျောင်းထိုင်ဘုန်းကြီးက မေးတယ် "မင်း ဘာလို့ဘုန်းကြီးဝတ်ချင်တာလဲ"
+လူသစ် "ကျွန်တော် လောကပျက်စီးတာကို ရှောင်ချင်လို့"
+ဘုန်းကြီး "ဒါဆို မင်း မှားလာပြီ၊ ဒီမှာလည်း လောကပျက်စီးတာတွေပဲရှိတယ်"
+
+၄။ ဝိနည်း
+ဘုန်းကြီးတစ်ပါးကို ဒကာမတစ်ယောက်က မေးတယ်
+"ဘုန်းကြီးဘုရား၊ ဘုန်းကြီးတွေ ဘာကြောင့်မိန်းမတွေနဲ့ စကားမပြောရတာလဲ"
+ဘုန်းကြီး "ဒကာမ၊ မီးနဲ့လောင်မှာစိုးလို့"
+ဒကာမ "ဘုန်းကြီးဘုရား၊ မီးကို ဂရုတစိုက်ကိုင်တွယ်ရင် မလောင်ပါဘူး"
+ဘုန်းကြီး "ဒကာမတို့ကတော့ မီးမဟုတ်ဘူး၊ မီးပွား"
+
+၅။ နေ့လည်စာ
+ဘုန်းကြီးကျောင်းမှာ နေ့လည်စာစားနေကြတယ်
+ဘုန်းကြီးတစ်ပါးက မေးတယ် "ဒကာတွေ ဘာစားကြသလဲ"
+ဒကာ "ထမင်းစားကြပါတယ် ဘုရား"
+ဘုန်းကြီး "ဟင်းကော"
+ဒကာ "ဟင်းလည်းရှိပါတယ် ဘုရား"
+ဘုန်းကြီး "ဒါဆို ထမင်းနဲ့ဟင်းကို ဘာခွဲခြားလို့လဲ"
+ဒကာ "ထမင်းက အဓိက၊ ဟင်းက အပိုပါ ဘုရား"
+ဘုန်းကြီး "ဒါဆို အပိုကို ဘာလို့ထည့်စားကြတာလဲ"`
+                },
+                {
+                    id: 36,
+                    title: "တိရစ္ဆာန်ဟာသများ",
+                    author: "တိရစ္ဆာန်ဟာသစာရေးဆရာ",
+                    authorId: 9,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `တိရစ္ဆာန်များ၏ ရယ်စရာကောင်းသော ဇာတ်လမ်းများ
+
+၁။ ခြင်္သေ့နှင့်ကြောင်
+ခြင်္သေ့က ကြောင်ကိုမေးတယ် "မင်း ဘာလို့ဒီလောက်သေးသေးလေးလဲ"
+ကြောင် "ကျွန်တော် သေးတာမဟုတ်ဘူး၊ မင်းကြီးတာ"
+ခြင်္သေ့ "မင်းက ဘယ်လောက်မြန်သလဲ"
+ကြောင် "ကျွန်တော် တစ်စက္ကန့်ကို ၁၀ မီတာပြေးနိုင်တယ်"
+ခြင်္သေ့ "ငါက တစ်စက္ကန့်ကို ၂၀ မီတာပြေးနိုင်တယ်"
+ကြောင် "ဒါပေမယ့် ကျွန်တော် သစ်ပင်တက်နိုင်တယ်"
+
+၂။ မျောက်နှင့်လင်းယုန်
+မျောက်က လင်းယုန်ကိုမေးတယ် "မင်း ဘာလို့ပျံနိုင်တာလဲ"
+လင်းယုန် "ငါ့မှာ အတောင်ပံရှိလို့"
+မျောက် "ငါ့မှာ အတောင်ပံမရှိဘူး၊ ဒါပေမယ့် သစ်ပင်တက်နိုင်တယ်"
+လင်းယုန် "ဒါဆို မင်းက သစ်ပင်တက်တဲ့မျောက်၊ ငါက မိုးပျံတဲ့လင်း ယုန်"
+
+၂။ ဆင်နှင့်ပုရွက်ဆိတ်
+ဆင်က ပုရွက်ဆိတ်ကိုမေးတယ် "မင်း ဘာလို့ဒီလောက်သေးသေးလေးလဲ"
+ပုရွက်ဆိတ် "ကျွန်တော် သေးပေမယ့် အုပ်စုနဲ့လုပ်ရင် ကြီးတဲ့အရာတွေကိုတောင်ရွေ့နိုင်တယ်"
+ဆင် "ငါက တစ်ကောင်တည်းနဲ့တင် သစ်ပင်ကြီးတွေကိုတောင်ချိုးနိုင်တယ်"
+ပုရွက်ဆိတ် "ဒါပေမယ့် ကျွန်တော်တို့ အုပ်စုနဲ့လုပ်ရင် မင်းကိုတောင်ရွေ့နိုင်တယ်"
+
+၄။ ငါးနှင့်ဖား
+ငါးက ဖားကိုမေးတယ် "မင်း ဘာလို့ရေထဲမှာနေနိုင်တာလဲ"
+ဖား "ကျွန်တော် ကုန်းပေါ်မှာလည်းနေနိုင်တယ်၊ ရေထဲမှာလည်းနေနိုင်တယ်"
+ငါး "ငါက ရေထဲမှာပဲနေနိုင်တယ်"
+ဖား "ဒါဆို မင်းက ရေငါး၊ ကျွန်တော်က ကုန်းရေနှစ်မျိုးသုံးသတ္တဝါ"
+
+၅။ ခွေးနှင့်ကြက်
+ခွေးက ကြက်ကိုမေးတယ် "မင်း ဘာလို့နေ့တိုင်းအော်နေတာလဲ"
+ကြက် "ကျွန်တော် နေထွက်ပြီဆိုတာကို လူတွေကိုပြောတာ"
+ခွေး "ငါက ညဘက်မှာ ခွေးဟောင်တယ်"
+ကြက် "မင်းက ညဘက်ခွေး၊ ကျွန်တော်က မနက်ခင်းကြက်"`
+                },
+                {
+                    id: 37,
+                    title: "ကျောင်းဟာသများ",
+                    author: "ကျောင်းဟာသစာရေးဆရာ",
+                    authorId: 10,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `ကျောင်းဘဝမှ ရယ်စရာကောင်းသော ဇာတ်လမ်းများ
+
+၁။ သင်္ချာမေးခွန်း
+ဆရာမ "တို့တွေ သင်္ချာမေးခွန်းတွေဖြေကြမယ်"
+ကျောင်းသား "ဆရာမ၊ မေးခွန်း ၁ ကို မဖြေတတ်ဘူး"
+ဆရာမ "ဒါဆို မေးခွန်း ၂ ကိုဖြေပါ"
+ကျောင်းသား "မေးခွန်း ၂ ကိုလည်း မဖြေတတ်ဘူး"
+ဆရာမ "ဒါဆို မင်းဘာဖြေတတ်လဲ"
+ကျောင်းသား "ကျွန်တော် ဖြေတတ်တာက ကျောင်းကပြန်တာပဲ"
+
+၂။ အင်္ဂလိပ်စာ
+ဆရာမ "အင်္ဂလိပ်လိုပြောတတ်အောင်လေ့ကျင့်ကြမယ်"
+ကျောင်းသား "ဆရာမ၊ 'I' ဆိုတာ ဘာကိုဆိုလိုတာလဲ"
+ဆရာမ "'I' ဆိုတာ 'ကျွန်တော်' ကိုဆိုလိုတာ"
+ကျောင်းသား "ဒါဆို 'you' ကရော"
+ဆရာမ "'you' ဆိုတာ 'မင်း' ကိုဆိုလိုတာ"
+ကျောင်းသား "ဒါဆို 'we' ကရော"
+ဆရာမ "'we' ဆိုတာ 'ငါတို့' ကိုဆိုလိုတာ"
+ကျောင်းသား "ဒါဆို 'they' ကရော"
+ဆရာမ "ဒါကိုတော့ မင်းကိုယ်တိုင်သိသင့်ပြီ"
+
+၂။ သမိုင်းသင်ခန်း
+ဆရာ "မြန်မာ့သမိုင်းမှာ ဘုရင်တွေအကြောင်းသင်ကြမယ်"
+ကျောင်းသား "ဆရာ၊ ဘုရင်တွေက ဘာလုပ်ကြသလဲ"
+ဆရာ "ဘုရင်တွေက နိုင်ငံကိုအုပ်ချုပ်တယ်"
+ကျောင်းသား "ဒါဆို ခေတ်သစ်မှာ ဘုရင်တွေဘာဖြစ်သွားလဲ"
+ဆရာ "ခေတ်သစ်မှာ သမ္မတတွေက နိုင်ငံကိုအုပ်ချုပ်တယ်"
+ကျောင်းသား "ဒါဆို ဘုရင်တွေက သမ္မတဖြစ်သွားတာလား"
+
+၄။ သိပ္ပံပြဿနာ
+ဆရာမ "သိပ္ပံပြဿနာတစ်ခုဖြေရှင်းကြမယ်"
+"တစ်ယောက်က ပန်းသီး ၁၀ လုံးရှိတယ်၊ ၅ လုံးကိုစားလိုက်ရင် ဘယ်နှလုံးကျန်မလဲ"
+ကျောင်းသား "ကျွန်တော်မသိဘူး ဆရာမ"
+ဆရာမ "ဒါက အလွယ်ပါပဲ၊ ၁၀ မှာ ၅ နှုတ်ရင် ၅ ပဲ"
+ကျောင်းသား "ဒါပေမယ့် ကျွန်တော်က ပန်းသီးမစားချင်ဘူး"
+
+၅။ ကျောင်းအားလပ်ရက်
+ဆရာမ "ကျောင်းသားတွေ၊ အားလပ်ရက်မှာ ဘာလုပ်ကြမလဲ"
+ကျောင်းသား ၁ "ကျွန်တော် ရွာကိုသွားမယ်"
+ကျောင်းသား ၂ "ကျွန်တော် စာအုပ်စာဖတ်မယ်"
+ကျောင်းသား ၃ "ကျွန်တော် အိပ်မယ်"
+ဆရာမ "မင်းကရော (နောက်ကျောင်းသားကိုပြောသည်)"
+ကျောင်းသား "ကျွန်တော် ကျောင်းကိုလာမယ်"
+ဆရာမ "အားလပ်ရက်မှာ ကျောင်းကိုဘာလို့လာချင်တာလဲ"
+ကျောင်းသား "ကျွန်တော် ဆရာမကိုတွေ့ချင်လို့"`
+                },
+                {
+                    id: 38,
+                    title: "မိသားစုဟာသများ",
+                    author: "မိသားစုဟာသစာရေးဆရာ",
+                    authorId: 9,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `မိသားစုဘဝမှ ရယ်စရာကောင်းသော ဇာတ်လမ်းများ
+
+၁။ ဖေဖေနှင့်သား
+ဖေဖေ "သားရေ၊ မင်း ဘာလို့စာမလုပ်တာလဲ"
+သား "ကျွန်တော် ပင်ပန်းနေလို့"
+ဖေဖေ "မင်း ဘာလို့ပင်ပန်းနေတာလဲ"
+သား "ကျွန်တော် စာမေးပွဲဖြေလို့"
+ဖေဖေ "စာမေးပွဲဖြေပြီးရင် ဘာလုပ်မလဲ"
+သား "ကျွန်တော် အားလပ်ရက်ယူမယ်"
+ဖေဖေ "အားလပ်ရက်ပြီးရင်"
+သား "ကျွန်တော် ကျောင်းပြန်တက်မယ်"
+ဖေဖေ "ကျောင်းပြန်တက်ပြီးရင်"
+သား "ကျွန်တော် စာမေးပွဲထပ်ဖြေမယ်"
+ဖေဖေ "စာမေးပွဲထပ်ဖြေပြီးရင်"
+သား "ကျွန်တော် ထပ်ပင်ပန်းမယ်"
+
+၂။ အမေနှင့်သမီး
+အမေ "သမီးရေ၊ မင်း ဘာလို့အခန်းကိုမသန့်ရှင်းတာလဲ"
+သမီး "ကျွန်မ သန့်ရှင်းရေးလုပ်ဖို့အချိန်မရှိဘူး"
+အမေ "မင်း ဘာလုပ်နေတာလဲ"
+သမီး "ကျွန်မ ဖုန်းသုံးနေတာ"
+အမေ "ဖုန်းသုံးနေရင်း သန့်ရှင်းရေးလုပ်လို့မရဘူးလား"
+သမီး "ရတယ်၊ ဒါပေမယ့် လက်နှစ်ဖက်လုံးအသုံးပြုနေရလို့"
+
+၂။ ညီအစ်ကို
+အစ်ကို "ညီလေး၊ မင်း ဘာလို့ငါ့စာအုပ်တွေယူသုံးတာလဲ"
+ညီ "ကျွန်တော် ကိုယ်ပိုင်စာအုပ်မရှိလို့"
+အစ်ကို "မင်း ကိုယ်ပိုင်စာအုပ်ဝယ်လို့မရဘူးလား"
+ညီ "ရတယ်၊ ဒါပေမယ့် ငွေမရှိဘူး"
+အစ်ကို "မင်း ငွေဘာလို့မရှိတာလဲ"
+ညီ "ကျွန်တော် စာအုပ်ဝယ်ဖို့ငွေစုနေလို့"
+
+၄။ အိမ်ထောင်စု
+မိသားစုညစာစားပွဲ
+ဖေဖေ "ဒီနေ့ ငါတို့မိသားစုအကြောင်းပြောကြမယ်"
+အမေ "ကောင်းပြီ၊ ငါတို့မိသားစုမှာ ဘာတွေကောင်းတာရှိလဲ"
+သား "ကျွန်တော်တို့မှာ ချစ်ခြင်းမေတ္တာရှိတယ်"
+သမီး "ကျွန်မတို့မှာ ပျော်ရွှင်မှုရှိတယ်"
+ဖေဖေ "ဒါဆို ဘာတွေဆိုးတာရှိလဲ"
+သား "ကျွန်တော်တို့မှာ ငွေကြေးမရှိဘူး"
+
+၅။ ဆွေမျိုးပွဲ
+ဆွေမျိုးတွေစုဝေး
+အဒေါ် "မင်းတို့ကလေးတွေ ဘာတွေလုပ်နေကြသလဲ"
+ကလေး ၁ "ကျွန်တော် ဆရာဝန်ဖြစ်ချင်တယ်"
+ကလေး ၂ "ကျွန်တော် အင်ဂျင်နီယာဖြစ်ချင်တယ်"
+ကလေး ၃ "ကျွန်တော် လေယာဉ်မောင်းဖြစ်ချင်တယ်"
+အဒေါ် "မင်းကရော (နောက်ကလေးကိုပြောသည်)"
+ကလေး "ကျွန်တော် ကြီးပြင်းချင်တယ်"
+အဒေါ် "ကြီးပြင်းပြီးရင် ဘာဖြစ်ချင်လဲ"
+ကလေး "ကလေးပြန်ဖြစ်ချင်တယ်"`
+                },
+                {
+                    id: 39,
+                    title: "အလုပ်ခွင်ဟာသများ",
+                    author: "အလုပ်ခွင်ဟာသစာရေးဆရာ",
+                    authorId: 10,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `အလုပ်ခွင်ဘဝမှ ရယ်စရာကောင်းသော ဇာတ်လမ်းများ
+
+၁။ ရုံးဝန်ထမ်း
+မန်နေဂျာ "မင်း ဘာလို့အလုပ်နောက်ကျတာလဲ"
+ဝန်ထမ်း "ကျွန်တော် အိပ်ရာထဖို့နှိုးစက်မြည်တာမကြားလို့"
+မန်နေဂျာ "နှိုးစက်က ဘာလို့မြည်တာမကြားတာလဲ"
+ဝန်ထမ်း "ကျွန်တော် အိပ်နေလို့"
+မန်နေဂျာ "မင်း ဘာလို့အိပ်နေတာလဲ"
+ဝန်ထမ်း "ကျွန်တော် ပင်ပန်းနေလို့"
+မန်နေဂျာ "မင်း ဘာလို့ပင်ပန်းနေတာလဲ"
+ဝန်ထမ်း "ကျွန်တော် အလုပ်လုပ်လို့"
+
+၂။ အလုပ်အင်တာဗျူး
+အလုပ်ရှင် "မင်းမှာ ဘာအတွေ့အကြုံရှိလဲ"
+အလုပ်လျှောက်သူ "ကျွန်တော် အရင်ကဒီလိုအလုပ်မလုပ်ဖူးဘူး"
+အလုပ်ရှင် "ဒါဆို မင်းဘာလို့ဒီအလုပ်ကိုလျှောက်တာလဲ"
+အလုပ်လျှောက်သူ "ကျွန်တော် အသစ်သင်ယူချင်လို့"
+အလုပ်ရှင် "မင်းသင်ယူပြီးရင် ဘာလုပ်မလဲ"
+အလုပ်လျှောက်သူ "ကျွန်တော် နောက်ထပ်အလုပ်တစ်ခုရှာမယ်"
+
+၂။ အစည်းအဝေး
+အစည်းအဝေးခေါင်းဆောင် "ဒီနေ့အစည်းအဝေးမှာ ပြဿနာတွေကိုဆွေးနွေးကြမယ်"
+ဝန်ထမ်း ၁ "ကျွန်တော်တို့မှာ ငွေကြေးပြဿနာရှိတယ်"
+ဝန်ထမ်း ၂ "ကျွန်တော်တို့မှာ အချိန်ပြဿနာရှိတယ်"
+ဝန်ထမ်း ၃ "ကျွန်တော်တို့မှာ လူအင်အားပြဿနာရှိတယ်"
+ခေါင်းဆောင် "ဒါဆို ဘာဆက်လုပ်ကြမလဲ"
+အားလုံး "နောက်ထပ်အစည်းအဝေးလုပ်ကြမယ်"
+
+၄။ လစာ
+ဝန်ထမ်း "ကျွန်တော် လစာတိုးပေးဖို့လိုတယ်လို့ထင်တယ်"
+မန်နေဂျာ "မင်း ဘာလို့လစာတိုးပေးဖို့လိုတယ်ထင်တာလဲ"
+ဝန်ထမ်း "ကျွန်တော် အလုပ်ကောင်းကောင်းလုပ်နေလို့"
+မန်နေဂျာ "မင်းက ကုမ္ပဏီအတွက်ဘာလုပ်ပေးနေလဲ"
+ဝန်ထမ်း "ကျွန်တော် ဒီကုမ္ပဏီမှာအလုပ်လုပ်ပေးနေတာ"
+
+၅။ အားလပ်ရက်
+ဝန်ထမ်း "ကျွန်တော် အားလပ်ရက်ယူချင်တယ်"
+မန်နေဂျာ "မင်း ဘာလို့အားလပ်ရက်ယူချင်တာလဲ"
+ဝန်ထမ်း "ကျွန်တော် ပင်ပန်းနေလို့"
+မန်နေဂျာ "မင်း အားလပ်ရက်ယူပြီးရင် ဘာလုပ်မလဲ"
+ဝန်ထမ်း "ကျွန်တော် အလုပ်ပြန်လာမယ်"
+မန်နေဂျာ "အလုပ်ပြန်လာရင် ဘာလုပ်မလဲ"
+ဝန်ထမ်း "ကျွန်တော် ထပ်ပင်ပန်းမယ်"`
+                },
+                {
+                    id: 40,
+                    title: "စီးပွားရေးဟာသများ",
+                    author: "စီးပွားရေးဟာသစာရေးဆရာ",
+                    authorId: 9,
+                    category: "humor",
+                    cover: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    content: `စီးပွားရေးလုပ်ငန်းမှ ရယ်စရာကောင်းသော ဇာတ်လမ်းများ
+
+၁။ ဈေးဆိုင်
+ဈေးသည် "ဒီပစ္စည်းက ၁၀၀၀ ကျပ်ပါ"
+ဝယ်သူ "၅၀၀ ကျပ်ပေးမယ်"
+ဈေးသည် "မရဘူး၊ ၉၀၀ ကျပ်"
+ဝယ်သူ "၆၀၀ ကျပ်"
+ဈေးသည် "၈၀၀ ကျပ်"
+ဝယ်သူ "၇၀၀ ကျပ်"
+ဈေးသည် "ကောင်းပြီ၊ ၇၅၀ ကျပ်"
+ဝယ်သူ "၇၀၀ ကျပ်"
+ဈေးသည် "မရဘူး"
+ဝယ်သူ "ဒါဆို ကျွန်တော်မဝယ်တော့ဘူး"
+ဈေးသည် "ကောင်းပြီ၊ ၇၀၀ ကျပ်ပေး"
+ဝယ်သူ "ကျွန်တော်စဉ်းစားရအုံးမယ်"
+
+၂။ ဘဏ်
+ဘဏ်ဝန်ထမ်း "မင်း ဘာကြောင့်ငွေချေးချင်တာလဲ"
+ချေးငွေလျှောက်သူ "ကျွန်တော် ကားဝယ်ချင်လို့"
+ဘဏ်ဝန်ထမ်း "မင်းမှာ အာမခံဘာရှိလဲ"
+ချေးငွေလျှောက်သူ "ကျွန်တော်မှာ ကားမရှိဘူး"
+ဘဏ်ဝန်ထမ်း "ကားမရှိရင် ဘာလို့ကားဝယ်ချင်တာလဲ"
+ချေးငွေလျှောက်သူ "ကျွန်တော် ကားဝယ်ဖို့ငွေချေးချင်တာ"
+
+၂။ စက်ရုံ
+စက်ရုံမန်နေဂျာ "ဒီလမှာ ထုတ်လုပ်မှုတိုးအောင်လုပ်ရမယ်"
+ဝန်ထမ်း "ဘယ်လိုလုပ်ရမှာလဲ"
+မန်နေဂျာ "အလုပ်သမားတွေကို ပိုအလုပ်လုပ်စေရမယ်"
+ဝန်ထမ်း "ဒါပေမယ့် လစာတိုးပေးဖို့လိုမယ်"
+မန်နေဂျာ "လစာတိုးပေးရင် ကုန်ကျစရိတ်တက်မယ်"
+ဝန်ထမ်း "ကုန်ကျစရိတ်တက်ရင် ကုန်ချောဈေးတက်ရမယ်"
+မန်နေဂျာ "ဈေးတက်ရင် ဝယ်သူနည်းမယ်"
+ဝန်ထမ်း "ဝယ်သူနည်းရင် ထုတ်လုပ်မှုလျှော့ရမယ်"
+မန်နေဂျာ "ထုတ်လုပ်မှုလျှော့ရင် အလုပ်သမားတွေကို အလုပ်လျှော့ခိုင်းရမယ်"
+
+၄။ ဈေးကွက်
+ဈေးကွက်မန်နေဂျာ "ဒီပစ္စည်းကို ဈေးကွက်ထဲအောင်မြင်အောင်ရောင်းရမယ်"
+ဝန်ထမ်း "ဘယ်လိုရောင်းရမှာလဲ"
+မန်နေဂျာ "ကြော်ငြာတွေလုပ်ရမယ်"
+ဝန်ထမ်း "ကြော်ငြာအတွက်ငွေဘယ်ကရမှာလဲ"
+မန်နေဂျာ "ပစ္စည်းရောင်းရငွေကရမယ်"
+ဝန်ထမ်း "ပစ္စည်းမရောင်းရသေးရင် ငွေဘယ်ကရမှာလဲ"
+မန်နေဂျာ "ဒါကြောင့် ကြော်ငြာလုပ်ဖို့ငွေချေးရမယ်"
+
+၅။ ရင်းနှီးမြှုပ်နှံမှု
+ရင်းနှီးမြှုပ်နှံသူ "ဒီလုပ်ငန်းကိုရင်းနှီးမြှုပ်နှံချင်တယ်"
+လုပ်ငန်းရှင် "ဘာလို့ချင်တာလဲ"
+ရင်းနှီးမြှုပ်နှံသူ "ဒီလုပ်ငန်းကအမြတ်ရနိုင်လို့"
+လုပ်ငန်းရှင် "ဒီလုပ်ငန်းက အခုထိအမြတ်မရသေးဘူး"
+ရင်းနှီးမြှုပ် နှံသူ "ဒါဆို ဘာလို့ရင်းနှီးမြှုပ်နှံသူတွေရှာနေတာလဲ"
+လုပ်ငန်းရှင် "ရင်းနှီးမြှုပ် နှံသူတွေရှာမှ အမြတ်ရနိုင်မှာ"`
+                },
+                // ဗဟုသုတ (Knowledge - 10 books)
+                {
+                    id: 41,
+                    title: "မြန်မာ့ရိုးရာယဉ်ကျေးမှု",
+                    author: "ယဉ်ကျေးမှုသုတေသီများ",
+                    authorId: 11,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `မြန်မာ့ရိုးရာယဉ်ကျေးမှု အကျဉ်းချုပ်
+
+မြန်မာနိုင်ငံသည် ကြွယ်ဝသောယဉ်ကျေးမှုအမွေအနှစ်များရှိသည့် နိုင်ငံတစ်ခုဖြစ်သည်။ မြန်မာ့ရိုးရာယဉ်ကျေးမှုကို အောက်ပါအကြောင်းအရာများဖြင့် လေ့လာနိုင်ပါသည်။
+
+၁။ ဓလေ့ထုံးတမ်းများ
+မြန်မာလူမျိုးတို့၏ ဓလေ့ထုံးတမ်းများသည် ဗုဒ္ဓဘာသာယဉ်ကျေးမှုနှင့် ရောယှက်နေသည်။ အဓိကဓလေ့ထုံးတမ်းများမှာ -
+- ဘုရားပွဲတော်များ
+- ဘိုးဘွားများကို ရိုသေလေးစားခြင်း
+- သက်ကြီးရွယ်အိုများကို လက်အုပ်ချီကန်တော့ခြင်း
+- ရိုးရာပွဲတော်များ (သင်္ကြန်ပွဲတော်၊ ရွှေရောင်ညနေပွဲတော်)
+
+၂။ ရိုးရာအိမ်ထောင်ရေး
+မြန်မာ့ရိုးရာအိမ်ထောင်ရေးတွင် အဆင့်ဆင့်သောထုံးတမ်းစဉ်လာများရှိသည်။
+- လက်ထပ်ခြင်းအဆင့်ဆင့်
+- မင်္ဂလာဆောင်ပွဲ
+- အိမ်ထောင်သစ်စည်းရုံးရေးဓလေ့
+
+၂။ ရိုးရာအစားအသောက်
+မြန်မာ့ရိုးရာအစားအသောက်များသည် ဒေသအလိုက် ကွဲပြားမှုရှိသည်။
+- ဗမာ့ဟင်းလျာ
+- ရှမ်းဟင်းလျာ
+- ကရင်ဟင်းလျာ
+- ရခိုင်ဟင်းလျာ
+
+၄။ ရိုးရာအဝတ်အစား
+မြန်မာ့ရိုးရာအဝတ်အစားများမှာ -
+- ယောက်ျားများ - ပုဆိုး၊ အင်္ကျီ
+- မိန်းမများ - ထဘီ၊ အင်္ကျီ၊ ခေါင်းပေါင်း
+
+၅။ ရိုးရာပညာရပ်များ
+မြန်မာ့ရိုးရာပညာရပ်များမှာ -
+- ပန်းချီ၊ ပန်းပု
+- ပန်းပဲ၊ ပန်းထိမ်
+- ပန်းကန်ပြား၊ အိုးခွက်
+- ပန်းရန်၊ ပန်းကုံး
+
+၆။ ရိုးရာဂီတနှင့်အကများ
+မြန်မာ့ရိုးရာဂီတတွင် -
+- စောင်းတီး
+- ပတ်မှုတ်
+- ဘွဲ့ဆို
+- ရိုးရာအက (ရွှေတံခွန်အကများ)
+
+၇။ ရိုးရာအိမ်များ
+မြန်မာ့ရိုးရာအိမ်များသည် -
+- သစ်သားအိမ်များ
+- ဝါးအိမ်များ
+- ကြမ်းခင်းမြင့်သောအိမ်များ
+
+၈။ ရိုးရာဘာသာစကား
+မြန်မာစာသည် ဗြိတိသျှကိုလိုနီခေတ်မတိုင်မီက ပုဂံခေတ်ကတည်းက စတင်ခဲ့သည်။
+
+၉။ ရိုးရာကုန်သွယ်ရေး
+မြန်မာ့ရိုးရာကုန်သွယ်ရေးတွင် -
+- ကျေးလက်ဈေးသည်များ
+- နယ်စပ်ကုန်သွယ်ရေး
+- ရေချိုငါးဖမ်းလုပ်ငန်း
+
+၁၀။ ရိုးရာဆေးပညာ
+မြန်မာ့ရိုးရာဆေးပညာတွင် -
+- ဆေးဖက်ဝင်အပင်များ
+- မြန်မာဆေးကျမ်းများ
+- နက္ခတ်ဗေဒင်ဆေးပညာ
+
+မြန်မာ့ရိုးရာယဉ်ကျေးမှုသည် နှစ်ပေါင်းများစွာ ကြာမြင့်လာခဲ့ပြီး ခေတ်အဆက်ဆက် လက်ဆင့်ကမ်းလာခဲ့သည်။ ယနေ့ခေတ်တွင် ခေတ်သစ်ယဉ်ကျေးမှုများနှင့် ရောနှောလျက်ရှိသည်။`
+                },
+                {
+                    id: 42,
+                    title: "ကမ္ဘာ့သမိုင်းအကျဉ်း",
+                    author: "သမိုင်းပညာရှင်များ",
+                    authorId: 12,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `ကမ္ဘာ့သမိုင်းအကျဉ်းချုပ်
+
+ကမ္ဘာ့သမိုင်းသည် လူသားမျိုးနွယ်၏ ဖွံ့ဖြိုးတိုးတက်မှုဇာတ်လမ်းကြီးဖြစ်သည်။ အောက်ပါအဆင့်များဖြင့် လေ့လာနိုင်ပါသည်။
+
+၁။ ရှေးဦးလူသားခေတ် (ဘီစီ ၂.၅ သန်း - ဘီစီ ၃၀၀၀)
+- ကျောက်ခေတ် (ကျောက်သားများ၊ ကျောက်လက်နက်များ)
+- မီးကိုအသုံးပြုခြင်း
+- ဂူအောင်းနေထိုင်ခြင်း
+- မုဆိုးဖမ်းဘဝ
+
+၂။ ရှေးဟောင်းယဉ်ကျေးမှုခေတ် (ဘီစီ ၃၀၀၀ - ဘီစီ ၅၀၀)
+- မြစ်ဝှမ်းယဉ်ကျေးမှုများ (နိုင်း၊ တိုင်းဂရစ်၊ ယူဖရေးတီးစ်၊ ဟွမ်ဟိုမြစ်)
+- အီဂျစ်ပိရမစ်များ
+- မက်ဆိုပိုတေးမီးယား
+- အိန္ဒိယချန်းဒြာဂူပတ်
+- တရုတ်ရှန်းမင်းဆက်
+
+၂။ ဂရိနှင့်ရောမခေတ် (ဘီစီ ၈၀၀ - အေဒီ ၄၇၆)
+- ဂရိဒဿနိကဗေဒ၊ သိပ္ပံ၊ ဒီမိုကရေစီ
+- ရောမအင်ပါယာ
+- ခရစ်ယာန်ဘာသာပေါ်ထွန်းခြင်း
+
+၄။ အလယ်ခေတ် (အေဒီ ၅၀၀ - ၁၄၀၀)
+- ဥရောပအမှောင်၁၀၀၀နှစ်
+- အာရပ်ယဉ်ကျေးမှုထွန်းကားခြင်း
+- မွန်ဂိုအင်ပါယာကျယ်ပြန့်ခြင်း
+- ခရူးဆိတ်စစ်ပွဲများ
+
+၅။ ပြန်လည်ထွန်းကားခေတ် (၁၄၀၀ - ၁၆၀၀)
+- ယဉ်ကျေးမှုပြန်လည်ထွန်းကားခြင်း
+- သိပ္ပံနှင့်အနုပညာတိုးတက်ခြင်း
+- ကိုလံဘတ်စ်၏အမေရိကရှာဖွေတွေ့ရှိခြင်း
+
+၆။ ခေတ်သစ်ခေတ် (၁၆၀၀ - ၁၉၀၀)
+- စက်မှုတော်လှန်ရေး
+- ပြင်သစ်တော်လှန်ရေး
+- ကိုလိုနီခေတ်
+- နိုင်ငံရေးတော်လှန်ရေးများ
+
+၇။ ယနေ့ခေတ် (၁၉၀၀ - လက်ရှိ)
+- ကမ္ဘာစစ်နှစ်ကြိမ်
+- အာကာသခေတ်
+- ကွန်ပျူတာခေတ်
+- ကမ္ဘာ့ကျေးရွာခေတ်
+
+အဓိကအဖြစ်အပျက်များ:
+၁။ ကမ္ဘာစစ်ပထမကြိမ် (၁၉၁၄-၁၉၁၈)
+၂။ ကမ္ဘာစစ်ဒုတိယကြိမ် (၁၉၃၉-၁၉၄၅)
+၂။ လူသားမျိုးနွယ်၏အာကာသခရီး (၁၉၆၁)
+၄။ အင်တာနက်ပေါ်ထွန်းခြင်း (၁၉၉၀)
+မြန်မာ့ရိုးရာယဉ်ကျေးမှုသည် နှစ်ပေါင်းများစွာ ကြာမြင့်လာခဲ့ပြီး ခေတ်အဆက်ဆက် လက်ဆင့်ကမ်းလာခဲ့သည်။ ယနေ့ခေတ်တွင် ခေတ်သစ်ယဉ်ကျေးမှုများနှင့် ရောနှောလျက်ရှိသည်။`
+                },
+                {
+                    id: 43,
+                    title: "သိပ္ပံအခြေခံများ",
+                    author: "သိပ္ပံပညာရှင်များ",
+                    authorId: 13,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `သိပ္ပံအခြေခံများ
+
+သိပ္ပံပညာသည် သဘာဝတရား၏ လျှို့ဝှက်ချက်များကို ရှာဖွေလေ့လာသော ပညာရပ်ဖြစ်သည်။
+
+၁။ သိပ္ပံနည်းကျနည်းလမ်း
+- စောဒကတက်ခြင်း (Observation)
+- မေးခွန်းထုတ်ခြင်း (Question)
+- ယူဆချက်ချခြင်း (Hypothesis)
+- စမ်းသပ်ခြင်း (Experiment)
+- ခွဲခြမ်းစိတ်ဖြာခြင်း (Analysis)
+- ကောက်ချက်ချခြင်း (Conclusion)
+
+၂။ ရူပဗေဒ (Physics)
+- ရွေ့လျားမှုနိယာမများ (နယူတန်၏နိယာမသုံးပါး)
+- စွမ်းအင်နိယာမ (စွမ်းအင်တည်မြဲနိယာမ)
+- လျှပ်စစ်သံလိုက်
+- အလင်းနှင့်အသံ
+- အက်တမ်နှင့်နျူကလီးယား
+
+၃။ ဓာတုဗေဒ (Chemistry)
+- ဒြပ်စင်များ (ဒြပ်စင်အလှည့်ကျဇယား)
+- ဒြပ်ပေါင်းများ
+- ဓာတ်ပြုခြင်းများ
+- အက်စစ်နှင့်အယ်လ်ကာလီ
+- အော်ဂဲနစ်ဓာတုဗေဒ
+
+၄။ ဇီဝဗေဒ (Biology)
+- ဆဲလ်သီအိုရီ
+- ဒြပ်ဗေဒ (DNA)
+- ဆင့်ကဲဖြစ်စဉ်
+- ဂေဟဗေဒ
+- လူ့ခန္ဓာဗေဒ
+
+၅။ ဘူမိဗေဒ (Geology)
+- ကမ္ဘာ၏ဖွဲ့စည်းပုံ
+- ကျောက်အမျိုးအစားများ
+- ငလျင်နှင့်မီးတောင်
+- ရေထု၊ လေထု၊ သက်ရှိထု
+
+၆။ နက္ခတ္တဗေဒ (Astronomy)
+- နေစကြဝဠာ
+- ကြယ်များနှင့်ဂြိုဟ်များ
+- ဂလက်ဆီများ
+- စကြဝဠာ၏အစ
+
+၇။ သင်္ချာ (Mathematics)
+- ဂဏန်းသင်္ချာ
+- ဂျီဩမေတြီ
+- အက္ခရာသင်္ချာ
+- ကဲကုလသ
+- စာရင်းအင်းသင်္ချာ
+
+၈။ ကွန်ပျူတာသိပ္ပံ (Computer Science)
+- အယ်လ်ဂိုရီသမ်များ
+- ပရိုဂရမ်းမင်း
+- ဒေတာဖွဲ့စည်းပုံ
+- အတုအယောင်ဉာဏ်ရည်
+
+၉။ ဆေးပညာ (Medicine)
+- ရောဂါရှာဖွေရေး
+- ကုသရေး
+- ကာကွယ်ရေး
+- ဆေးဝါးဗေဒ
+
+၁၀။ အင်ဂျင်နီယာပညာ (Engineering)
+- မက္ကင်နီကယ်အင်ဂျင်နီယာ
+- လျှပ်စစ်အင်ဂျင်နီယာ
+- စီဗီအင်ဂျင်နီယာ
+- ဓာတုအင်ဂျင်နီယာ
+
+သိပ္ပံပညာသည် လူ့အဖွဲ့အစည်းကို ပြောင်းလဲစေသည့် တီထွင်မှုများစွာကို ဖန်တီးပေးခဲ့သည်။ သိပ္ပံ၏အဓိကရည်ရွယ်ချက်မှာ သဘာဝတရား၏ နက်နဲရာများကို နားလည်သဘောပေါက်ကာ လူသားမျိုးနွယ်၏ ဘဝအရည်အသွေးကို မြှင့်တင်ရန်ဖြစ်သည်။`
+                },
+                {
+                    id: 44,
+                    title: "နည်းပညာခေတ်သစ်",
+                    author: "နည်းပညာပညာရှင်များ",
+                    authorId: 14,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `နည်းပညာခေတ်သစ်
+
+၂၁ရာစုသည် နည်းပညာတော်လှန်ရေး၏ခေတ်ဖြစ်သည်။ အောက်ပါနည်းပညာများသည် လူ့အဖွဲ့အစည်းကို အကြီးအကျယ်ပြောင်းလဲစေနေသည်။
+
+၁။ အင်တာနက်နှင့်ဒစ်ဂျစ်တယ်ခေတ်
+- ကမ္ဘာ့ကွန်ရက်ချိတ်ဆက်မှု
+- ဆိုရှယ်မီဒီယာ
+- အီးကောမတ်
+- အွန်လိုင်းပညာရေး
+- ဒစ်ဂျစ်တယ်ငွေကြေး
+
+၂။ မိုဘိုင်းနည်းပညာ
+- စမတ်ဖုန်းများ
+- တက်ဘလက်များ
+- မိုဘိုင်းအက်ပ်
+- 5G နည်းပညာ
+- မိုဘိုင်းဘဏ်လုပ်ငန်း
+
+၃။ အတုအယောင်ဉာဏ်ရည် (AI)
+- စက်သင်ယူမှု
+- သဘာဝဘာသာစကားပြောင်းခြင်း
+- ရော့ဘော့တစ်များ
+- ကားမောင်းအလိုအလျောက်စနစ်
+- ရောဂါရှာဖွေရေးAI
+
+၄။ ဒေတာသိပ္ပံ
+- ကြီးမားသောဒေတာများ
+- ဒေတာခွဲခြမ်းစိတ်ဖြာခြင်း
+- ဒေတာသိုလှောင်ခြင်း
+- ဒေတာလုံခြုံရေး
+- ဒေတာဗီဇာ
+
+၅။ ဘလောက်ချိန်းနည်းပညာ
+- ကရစ်ပတိုငွေကြေး
+- စမတ်ကွန်ထရက်
+- ဒေတာခိုးယူမှုကာကွယ်ခြင်း
+- ငွေကြေးလွှဲပြောင်းမှုစနစ်
+
+၆။ အာကာသနည်းပညာ
+- ဂြိုဟ်တုများ
+- အာကာသယာဉ်များ
+- အာကာသခရီးသွားလုပ်ငန်း
+- မားစ်ဂြိုဟ်စူးစမ်းလေ့လာရေး
+
+၇။ ဇီဝနည်းပညာ
+- မျိုးဗီဇပြုပြင်ခြင်း
+- ဆဲလ်ကုထုံး
+- ဇီဝဆေးဝါးများ
+- ဇီဝလောင်စာ
+
+၈။ 3D ပုံနှိပ်ခြင်း
+- 3D ပုံနှိပ်စက်
+- အိမ်သုံးပစ္စည်းများထုတ်လုပ်ခြင်း
+- ဆေးဘက်ဆိုင်ရာသုံး 3D ပုံနှိပ်ခြင်း
+- အဆောက်အဦပုံနှိပ်ခြင်း
+
+၉။ စမတ်အိမ်များ
+- IoT (အရာဝတ္ထုများ၏အင်တာနက်)
+- စမတ်အိမ်ပစ္စည်းများ
+- အသံထိန်းချုပ်မှုစနစ်
+- စွမ်းအင်ထိန်းသိမ်းမှုစနစ်
+
+၁၀။ ကွန်ပျူတာဝါဒ
+- ဟာ့ဒ်ဝဲများ
+- ဆော့ဖ်ဝဲများ
+- ကွန်ပျူတာဘာသာစကားများ
+- ကွန်ပျူတာလုံခြုံရေး
+
+နည်းပညာ၏အကျိုးကျေးဇူးများ:
+- ဆက်သွယ်ရေးလွယ်ကူခြင်း
+- သတင်းအချက်အလက်လွယ်ကူစွာရရှိခြင်း
+- အလုပ်လုပ်ရန်လွယ်ကူခြင်း
+- ပညာရေးလွယ်ကူခြင်း
+- ကျန်းမာရေးစောင့်ရှောက်မှုကောင်းမွန်ခြင်း
+
+နည်းပညာ၏စိန်ခေါ်မှုများ:
+- ကွန်ပျူတာခိုးယူမှုများ
+- ကိုယ်ရေးကိုယ်တာလုံခြုံမှုပြဿနာ
+- လူမှုရေးဆက်သွယ်မှုလျော့နည်းခြင်း
+- အလုပ်အကိုင်ပြောင်းလဲမှုများ
+
+နည်းပညာခေတ်သစ်သည် လူသားမျိုးနွယ်အတွက် အခွင့်အလမ်းသစ်များစွာယူဆောင်လာသလို စိန်ခေါ်မှုအသစ်များလည်း ယူဆောင်လာသည်။`
+                },
+                {
+                    id: 45,
+                    title: "ကျန်းမာရေးဗဟုသုတ",
+                    author: "ဆရာဝန်များနှင့်ကျန်းမာရေးပညာရှင်များ",
+                    authorId: 15,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `ကျန်းမာရေးဗဟုသုတ
+
+ကျန်းမာရေးသည် လူတစ်ဦး၏ အရေးကြီးဆုံးရတနာဖြစ်သည်။ အောက်ပါကျန်းမာရေးဗဟုသုတများကို သိရှိထားသင့်သည်။
+
+၁။ နေ့စဉ်ကျန်းမာရေးစောင့်ရှောက်မှု
+- သန့်ရှင်းသောရေသောက်သုံးခြင်း
+- ညီညွတ်မျှတသောအစားအစာ
+- ကိုယ်လက်လှုပ်ရှားမှု
+- လုံလောက်သောအိပ်စက်ခြင်း
+- စိတ်ဖိစီးမှုလျှော့ချခြင်း
+
+၂။ အာဟာရဗေဒ
+- ကာဗိုဟိုက်ဒရိတ် (ဆန်၊ ဂျုံ၊ အာလူး)
+- ပရိုတင်း (အသား၊ ငါး၊ ပဲ၊ ဥ)
+- အဆီ (သံလွင်ဆီ၊ နှမ်းဆီ၊ ထောပတ်)
+- ဗီတာမင်နှင့်သတ္တုဓာတ် (ဟင်းသီးဟင်းရွက်၊ သစ်သီးဝလံ)
+- ရေ (တစ်နေ့လျှင် ၈ ခွက်)
+
+၃။ ရောဂါကာကွယ်ခြင်း
+- ကာကွယ်ဆေးထိုးခြင်း
+- လက်ဆေးခြင်း
+- ခြင်ကိုက်မခံခြင်း
+- နေလောင်ကာခရင်မ်လိမ်းခြင်း
+- ဆေးလိပ်မသောက်ခြင်း
+
+၄။ အရေးပေါ်ကျန်းမာရေးပြုစုနည်း
+- CPR (နှလုံးအသက်ကယ်နည်း)
+- သွေးတိတ်အောင်လုပ်နည်း
+- လောင်ကျွမ်းဒဏ်ရာကုသပုံ
+- အဆိပ်သင့်ခြင်းကုသပုံ
+- ဓာတ်မတည့်ခြင်းကုသပုံ
+
+၅။ စိတ်ကျန်းမာရေး
+- စိတ်ဖိစီးမှုစီမံခန့်ခွဲခြင်း
+- စိတ်ဓာတ်ကျခြင်းလက္ခဏာများ
+- စိတ်ပူပန်ခြင်းကုသမှု
+- အိပ်ပျော်စေသောနည်းလမ်းများ
+- စိတ်တည်ငြိမ်အောင်လုပ်နည်း
+
+၆။ အသက်အရွယ်အလိုက်ကျန်းမာရေး
+- ကလေးကျန်းမာရေး
+- ဆယ်ကျော်သက်ကျန်းမာရေး
+- လူငယ်ကျန်းမာရေး
+- အသက်ကြီးသူများ၏ကျန်းမာရေး
+
+၇။ ရောဂါလက္ခဏာများ
+- ဖျားနာခြင်း
+- ခေါင်းကိုက်ခြင်း
+- ဗိုက်အောင့်ခြင်း
+- ချောင်းဆိုးခြင်း
+- အဖျားတက်ခြင်း
+
+၈။ ဆေးဝါးအသုံးပြုပုံ
+- ဆေးဝါးမှတ်တမ်းထားခြင်း
+- ဆေးဝါးဓာတ်ပြုမှုများ
+- ဆေးဝါးသိုလှောင်ခြင်း
+- ဆေးဝါးအချိန်မှန်သောက်ခြင်း
+
+၉။ မိသားစုကျန်းမာရေး
+- မိသားစုဆရာဝန်ရွေးချယ်ခြင်း
+- မိသားစုကျန်းမာရေးမှတ်တမ်း
+- မိသားစုကာကွယ်ဆေးထိုးချိန်
+- မိသားစုအာဟာရအစီအစဉ်
+
+၁၀။ ကျန်းမာရေးစစ်ဆေးမှုများ
+- သွေးပေါင်ချိန်တိုင်းတာခြင်း
+- သွေးသကြားဓာတ်စစ်ဆေးခြင်း
+- ကိုလက်စထရောစစ်ဆေးခြင်း
+- ကင်ဆာစစ်ဆေးခြင်း
+- နှလုံးစစ်ဆေးခြင်း
+
+ကျန်းမာရေးဗဟုသုတရှိခြင်းသည် ရောဂါများကိုကာကွယ်ရန်နှင့် စောစီးစွာကုသရန် အကူအညီဖြစ်စေသည်။ ကျန်းမာရေးကောင်းမွန်သူသည် ပျော်ရွှင်သောဘဝကိုပိုင်ဆိုင်နိုင်သည်။`
+                },
+                {
+                    id: 46,
+                    title: "စီးပွားရေးအခြေခံ",
+                    author: "စီးပွားရေးပညာရှင်များ",
+                    authorId: 16,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `စီးပွားရေးအခြေခံ
+
+စီးပွားရေးသည် လူ့အဖွဲ့အစည်း၏ အရေးပါသောအစိတ်အပိုင်းဖြစ်သည်။ အောက်ပါစီးပွားရေးအခြေခံများကို သိရှိထားသင့်သည်။
+
+၁။ စီးပွားရေး၏အခြေခံများ
+- ရှားပါးမှု (Scarcity)
+- ရွေးချယ်မှု (Choice)
+- အခွင့်အလမ်းကုန်ကျစရိတ် (Opportunity Cost)
+- ထောက်ပံ့မှုနှင့်ဝယ်လိုအား (Supply and Demand)
+- ဈေးကွက်စနစ် (Market System)
+
+၂။ စီးပွားရေးစနစ်များ
+- ဈေးကွက်စီးပွားရေး (Market Economy)
+- ဗဟိုချုပ်ကိုင်စီးပွားရေး (Command Economy)
+- ရောနှောစီးပွားရေး (Mixed Economy)
+- သမ္မတစီးပွားရေး (Socialist Economy)
+
+၃။ ကဏ္ဍကြီးသုံးရပ်
+- ပထမကဏ္ဍ (လယ်ယာ၊ မွေးမြူရေး၊ သစ်တော)
+- ဒုတိယကဏ္ဍ (စက်မှု၊ ထုတ်လုပ်ရေး)
+- တတိယကဏ္ဍ (ဝန်ဆောင်မှု၊ ကုန်သွယ်ရေး)
+
+၄။ အသေးစားစီးပွားရေး
+- လုပ်ငန်းစတင်ခြင်း
+- စီးပွားရေးအစီအစဉ်
+- ငွေကြေးရှာဖွေခြင်း
+- စီမံခန့်ခွဲခြင်း
+- စျေးကွက်ရှာဖွေခြင်း
+
+၅။ ဘဏ္ဍာရေး
+- ဝင်ငွေနှင့်အသုံးစရိတ်
+- ဘတ်ဂျက်
+- အခွန်ကောက်ခံခြင်း
+- ချေးငွေ
+- ရင်းနှီးမြှုပ်နှံမှု
+
+၆။ ဘဏ်လုပ်ငန်း
+- စတွတ်ငွေစုဆောင်းခြင်း
+- ချေးငွေထုတ်ချေးခြင်း
+- ငွေလွှဲပြောင်းခြင်း
+- ATM စက်များ
+- အွန်လိုင်းဘဏ်လုပ်ငန်း
+
+၇။ ကုန်သွယ်ရေး
+- ပြည်တွင်းကုန်သွယ်ရေး
+- နိုင်ငံတကာကုန်သွယ်ရေး
+- ပို့ကုန်၊ သွင်းကုန်
+- ကုန်သွယ်ရေးသဘောတူညီချက်များ
+- အကောက်ခွန်နှင့်အခွန်
+
+၈။ နိုင်ငံတကာစီးပွားရေး
+- ကမ္ဘာ့ဘဏ်
+- အပြည်ပြည်ဆိုင်ရာငွေကြေးရန်ပုံငွေအဖွဲ့
+- ကမ္ဘာ့ကုန်သွယ်ရေးအဖွဲ့
+- နိုင်ငံတကာငွေကြေးအဖွဲ့အစည်းများ
+
+၉။ စီးပွားရေးတိုးတက်မှု
+- စီးပွားရေးဖွံ့ဖြိုးမှုညွှန်းကိန်း
+- နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှု
+- အလုပ်အကိုင်အခွင့်အလမ်း
+- ဆင်းရဲနွမ်းပါးမှုလျှော့ချရေး
+- ရေရှည်တည်တံ့သောဖွံ့ဖြိုးမှု
+
+၁၀။ စီးပွားရေးအခက်အခဲများ
+- စီးပွားရေးကျဆင်းမှု
+- ငွေကြေးဖောင်းပွမှု
+- အလုပ်လက်မဲ့ပြဿနာ
+- ငွေကြေးဈေးကွက်မတည်ငြိမ်မှု
+- စီးပွားရေးအကျပ်အတည်း
+
+စီးပွားရေးအခြေခံဗဟုသုတရှိခြင်းသည် ကိုယ်ပိုင်ဘဏ္ဍာရေးကိုစီမံရန်၊ လုပ်ငန်းစတင်ရန်၊ စီးပွားရေးဆိုင်ရာဆုံးဖြတ်ချက်များချရန်အတွက် အထောက်အကူပြုသည်။`
+                },
+                {
+                    id: 47,
+                    title: "ဥပဒေအခြေခံ",
+                    author: "ရှေ့နေများနှင့်ဥပဒေပညာရှင်များ",
+                    authorId: 17,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `ဥပဒေအခြေခံ
+
+ဥပဒေသည် လူ့အဖွဲ့အစည်း၏ အုပ်ချုပ်မှုစနစ်ဖြစ်သည်။ အောက်ပါဥပဒေအခြေခံများကို သိရှိထားသင့်သည်။
+
+၁။ ဥပဒေ၏အရင်းအမြစ်များ
+- ဖွဲ့စည်းပုံအခြေခံဥပဒေ
+- ပြဋ္ဌာန်းဥပဒေ
+- ရိုးရာထုံးတမ်းဥပဒေ
+- တရားရုံးဥပဒေ
+- နိုင်ငံတကာဥပဒေ
+
+၂။ ဥပဒေအမျိုးအစားများ
+- ပြစ်မှုဆိုင်ရာဥပဒေ (Criminal Law)
+- ပြည်သူ့ဥပဒေ (Civil Law)
+- ဖွဲ့စည်းပုံဥပဒေ (Constitutional Law)
+- အုပ်ချုပ်ရေးဥပဒေ (Administrative Law)
+- ကုမ္ပဏီဥပဒေ (Corporate Law)
+
+၃။ တရားရုံးစနစ်
+- တရားရုံးအဆင့်ဆင့်
+- တရားသူကြီးများ
+- ရှေ့နေများ
+- ဂျူရီစနစ်
+- တရားစွဲဆိုခြင်းလုပ်ငန်းစဉ်
+
+၄။ အခွင့်အရေးများ
+- လူ့အခွင့်အရေး
+- နိုင်ငံသားအခွင့်အရေး
+- အမျိုးသမီးအခွင့်အရေး
+- ကလေးအခွင့်အရေး
+- အလုပ်သမားအခွင့်အရေး
+
+၅။ တာဝန်နှင့်ဝတ္တရားများ
+- နိုင်ငံသားတာဝန်များ
+- အခွန်ပေးဆောင်ရန်
+- ဥပဒေကိုလိုက်နာရန်
+- တိုင်းပြည်ကိုကာကွယ်ရန်
+- သဘာဝပတ်ဝန်းကျင်ကိုထိန်းသိမ်းရန်
+
+၆။ အိမ်ထောင်ရေးဥပဒေ
+- လက်ထပ်ခြင်း
+- ကွာရှင်းခြင်း
+- မွေးစားခြင်း
+- မိသားစုပစ္စည်းခွဲဝေခြင်း
+- ကလေးပြုစုစောင့်ရှောက်ခွင့်
+
+၇။ ပစ္စည်းဆိုင်ရာဥပဒေ
+- မြေယာအခွင့်အရေး
+- အိမ်၊ ကားပိုင်ဆိုင်ခွင့်
+- ငွေကြေးချေးငှားခြင်း
+- ပစ္စည်းရောင်းဝယ်ခြင်း
+- အမွေဆက်ခံခြင်း
+
+၈။ အလုပ်သမားဥပဒေ
+- အလုပ်ချိန်
+- လစာ
+- အလုပ်ခွင့်
+- အလုပ်အကိုင်လုံခြုံရေး
+- အလုပ်သမားသမဂ္ဂ
+
+၉။ ကုမ္ပဏီဥပဒေ
+- ကုမ္ပဏီတည်ထောင်ခြင်း
+- ရှယ်ယာအဖွဲ့
+- ကုမ္ပဏီစီမံခန့်ခွဲမှု
+- ကုမ္ပဏီပျက်သုဉ်းခြင်း
+- ကုမ္ပဏီအခွန်ပေးဆောင်ခြင်း
+
+၁၀။ နိုင်ငံတကာဥပဒေ
+- နိုင်ငံများအကြားသဘောတူညီချက်များ
+- ကုလသမဂ္ဂဥပဒေ
+- နိုင်ငံခြားသားများ၏အခွင့်အရေး
+- နယ်နမိတ်ပြဿနာများ
+- စစ်ရေးဆိုင်ရာဥပဒေ
+
+ဥပဒေအခြေခံဗဟုသုတရှိခြင်းသည် မိမိ၏အခွင့်အရေးကိုကာကွယ်ရန်၊ တာဝန်ဝတ္တရားများကိုသိရှိရန်၊ ဥပဒေနှင့်အညီနေထိုင်ရန်အတွက် အထောက်အကူပြုသည်။`
+                },
+                {
+                    id: 48,
+                    title: "ပတ်ဝန်းကျင်ထိန်းသိမ်းရေး",
+                    author: "ပတ်ဝန်းကျင်ထိန်းသိမ်းရေးပညာရှင်များ",
+                    authorId: 18,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `ပတ်ဝန်းကျင်ထိန်းသိမ်းရေး
+
+ပတ်ဝန်းကျင်သည် လူသားမျိုးနွယ်အပါအဝင် သက်ရှိအားလုံး၏ နေထိုင်ရာဖြစ်သည်။ အောက်ပါပတ်ဝန်းကျင်ထိန်းသိမ်းရေးဗဟုသုတများကို သိရှိထားသင့်သည်။
+
+၁။ ပတ်ဝန်းကျင်စနစ်
+- ဂေဟစနစ်
+- ဇီဝမျိုးစုံမျိုးကွဲ
+- စားသံသရာ
+- သဘာဝအရင်းအမြစ်များ
+- ရာသီဥတုစနစ်
+
+၂။ ပတ်ဝန်းကျင်ညစ်ညမ်းမှုများ
+- လေထုညစ်ညမ်းမှု
+- ရေထုညစ်ညမ်းမှု
+- မြေထုညစ်ညမ်းမှု
+- အသံညစ်ညမ်းမှု
+- အလင်းညစ်ညမ်းမှု
+
+၃။ ရာသီဥတုပြောင်းလဲမှု
+- ကမ္ဘာကြီးပူနွေးလာမှု
+- ရေခဲမြစ်များအရည်ပျော်ခြင်း
+- ပင်လယ်ရေမျက်နှာပြင်မြင့်တက်ခြင်း
+- မိုးခေါင်ရေရှားမှု
+- မုန်တိုင်းများပြင်းထန်လာခြင်း
+
+၄။ သဘာဝပတ်ဝန်းကျင်ထိန်းသိမ်းခြင်း
+- သစ်တောများကာကွယ်ခြင်း
+- တောရိုင်းတိရစ္ဆာန်များကာကွယ်ခြင်း
+- ရေအရင်းအမြစ်များထိန်းသိမ်းခြင်း
+- မြေဆီလွှာထိန်းသိမ်းခြင်း
+- ပင်လယ်သမုဒ္ဒရာထိန်းသိမ်းခြင်း
+
+၅။ စွန့်ပစ်ပစ္စည်းစီမံခန့်ခွဲမှု
+- အမှိုက်ခွဲခြားစွန့်ပစ်ခြင်း
+- ပြန်လည်အသုံးပြုခြင်း
+- ပြန်လည်ပြုပြင်ခြင်း
+- ဇီဝချေဖျက်နိုင်သောအမှိုက်
+- အဆိပ်သင့်စွန့်ပစ်ပစ္စည်းများ
+
+၆။ စွမ်းအင်ထိန်းသိမ်းခြင်း
+- နေရောင်ခြည်စွမ်းအင်
+- လေစွမ်းအင်
+- ရေအားလျှပ်စစ်
+- ဇီဝလောင်စာ
+- စွမ်းအင်ထိရောက်စွာအသုံးပြုခြင်း
+
+၇။ ရေရှည်တည်တံ့သောဖွံ့ဖြိုးမှု
+- စီးပွားရေးဖွံ့ဖြိုးမှုနှင့်ပတ်ဝန်းကျင်ထိန်းသိမ်းမှု
+- လူမှုရေးတန်းတူညီမျှမှု
+- နောင်လာနောက်သားများအတွက်အရင်းအမြစ်ထိန်းသိမ်းခြင်း
+- သဘာဝနှင့်လိုက်လျောညီထွေစွာနေထိုင်ခြင်း
+
+၈။ ပတ်ဝန်းကျင်ထိန်းသိမ်းရေးဥပဒေ
+- ပတ်ဝန်းကျင်ဆိုင်ရာစည်းမျဉ်းများ
+- ညစ်ညမ်းမှုထိန်းချုပ်ရေးဥပဒေ
+- သဘာဝအရင်းအမြစ်ကာကွယ်ရေးဥပဒေ
+- ပတ်ဝန်းကျင်ထိခိုက်မှုဆန်းစစ်ခြင်း
+- ပတ်ဝန်းကျင်ပြစ်မှုဆိုင်ရာဥပဒေ
+
+၉။ ပတ်ဝန်းကျင်ပညာရေး
+- ကျောင်းများတွင်ပတ်ဝန်းကျင်ပညာပေးခြင်း
+- အများပြည်သူအသိပညာပေးခြင်း
+- ပတ်ဝန်းကျင်ထိန်းသိမ်းရေးစီမံကိန်းများ
+- စေတနာ့ဝန်ထမ်းလုပ်ငန်းများ
+- ပတ်ဝန်းကျင်ထိန်းသိမ်းရေးအဖွဲ့အစည်းများ
+
+၁၀။ တစ်ကိုယ်ရေပတ်ဝန်းကျင်ထိန်းသိမ်းခြင်း
+- ရေချွေတာသုံးစွဲခြင်း
+- လျှပ်စစ်ဓာတ်အားချွေတာခြင်း
+- အမှိုက်လျှော့ချခြင်း
+- အများစုဖြင့်ခရီးသွားခြင်း
+- သဘာဝထုတ်ကုန်များအသုံးပြုခြင်း
+
+ပတ်ဝန်းကျင်ထိန်းသိမ်းရေးသည် လူတိုင်း၏တာဝန်ဖြစ်သည်။ ကျွန်ုပ်တို့၏လုပ်ဆောင်မှုများသည် နောင်လာနောက်သားများအတွက် ပတ်ဝန်းကျင်ကောင်းတစ်ခုထားရှိရန်အတွက် အရေးကြီးသည်။`
+                },
+                {
+                    id: 49,
+                    title: "စာပေနှင့်အနုပညာ",
+                    author: "စာပေနှင့်အနုပညာပညာရှင်များ",
+                    authorId: 19,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `စာပေနှင့်အနုပညာ
+
+စာပေနှင့်အနုပညာသည် လူ့ယဉ်ကျေးမှု၏ အရေးပါသောအစိတ်အပိုင်းဖြစ်သည်။ အောက်ပါစာပေနှင့်အနုပညာအကြောင်းအရာများကို သိရှိထားသင့်သည်။
+
+၁။ စာပေ၏အမျိုးအစားများ
+- ကဗျာ (Poetry)
+- ဝတ္ထု (Fiction)
+- စာစု (Non-fiction)
+- ပြဇာတ် (Drama)
+- အက်ဆေး (Essay)
+
+၂။ ကမ္ဘာ့စာပေလက်ရာများ
+- ဂရိနှင့်ရောမစာပေ
+- အင်္ဂလိပ်စာပေ
+- ပြင်သစ်စာပေ
+- ရုရှားစာပေ
+- အာရှစာပေ
+
+၃။ မြန်မာစာပေ
+- ပုဂံခေတ်စာပေ
+- အင်းဝခေတ်စာပေ
+- ကုန်းဘောင်ခေတ်စာပေ
+- ကိုလိုနီခေတ်စာပေ
+- ခေတ်သစ်မြန်မာစာပေ
+
+၄။ ပန်းချီပညာ
+- ရှေးခေတ်ပန်းချီ
+- ပြန်လည်ထွန်းကားခေတ်ပန်းချီ
+- ခေတ်သစ်ပန်းချီ
+- ခေတ်ပေါ်ပန်းချီ
+- မြန်မာ့ရိုးရာပန်းချီ
+
+၅။ ပန်းပုပညာ
+- ကျောက်ပန်းပု
+- သစ်သားပန်းပု
+- ရွှေငွေပန်းပု
+- ခေတ်သစ်ပန်းပု
+- မြန်မာ့ဗုဒ္ဓဆင်းတုပန်းပု
+
+၆။ ဗိသုကာပညာ
+- ရှေးခေတ်ဗိသုကာ
+- အလယ်ခေတ်ဗိသုကာ
+- ခေတ်သစ်ဗိသုကာ
+- မြန်မာ့ဗိသုကာ
+- ရေရှည်တည်တံ့သောဗိသုကာ
+
+၇။ ဂီတပညာ
+- ဂန္ထဝင်ဂီတ
+- ခေတ်ပေါ်ဂီတ
+- ရိုးရာဂီတ
+- မြန်မာ့ဂီတ
+- ကမ္ဘာ့ဂီတ
+
+၈။ အက
+- ဂန္ထဝင်အက
+- ခေတ်ပေါ်အက
+- ရိုးရာအက
+- မြန်မာ့အက
+- ကမ္ဘာ့အက
+
+၉။ ရုပ်ရှင်နှင့်ဇာတ်လမ်း
+- ဇာတ်ကား
+- ဇာတ်လမ်းတွဲ
+- မှတ်တမ်းရုပ်ရှင်
+- ကာတွန်းရုပ်ရှင်
+- မြန်မာ့ရုပ်ရှင်
+
+၁၀။ အနုပညာဝေဖန်ရေး
+- စာပေဝေဖန်ရေး
+- ပန်းချီဝေဖန်ရေး
+- ဂီတဝေဖန်ရေး
+- ရုပ်ရှင်ဝေဖန်ရေး
+- အနုပညာသဘောတရား
+
+စာပေနှင့်အနုပညာ၏အရေးပါမှု:
+- ယဉ်ကျေးမှုထိန်းသိမ်းခြင်း
+- စိတ်ခံစားမှုဖော်ပြခြင်း
+- လူမှုရေးပြဿနာများကိုဖော်ပြခြင်း
+- စိတ်ကူးယဉ်အားတိုးတက်စေခြင်း
+- လူ့အဖွဲ့အစည်းကိုပြောင်းလဲစေခြင်း
+
+စာပေနှင့်အနုပညာသည် လူ့အဖွဲ့အစည်း၏ စိတ်ဝိညာဉ်ကိုဖော်ပြသည်။ အနုပညာလက်ရာများသည် ခေတ်ကာလ၏ရောင်ပြန်ဟပ်မှုဖြစ်သည်။`
+                },
+                {
+                    id: 50,
+                    title: "ဘဝအတွေ့အကြုံများ",
+                    author: "ဘဝအတွေ့အကြုံရှင်များ",
+                    authorId: 20,
+                    category: "knowledge",
+                    cover: "https://drive.google.com/uc?export=view&id=1JPRTtFQkXN9OEdB8WE8zl-Q5McpVDevX",
+                    content: `ဘဝအတွေ့အကြုံများ
+
+ဘဝသည် အတွေ့အကြုံများ၏ပေါင်းစပ်ခြင်းဖြစ်သည်။ အောက်ပါဘဝအတွေ့အကြုံများသည် အဖိုးတန်သင်ခန်းစာများဖြစ်သည်။
+
+၁။ ပျော်ရွှင်မှုရှာဖွေခြင်း
+- ပျော်ရွှင်မှုသည် ပစ္စည်းဥစ္စာထက် စိတ်ချမ်းသာမှုတွင်ရှိသည်
+- ကျေးဇူးတင်တတ်သောစိတ်ထားရှိခြင်း
+- သူတစ်ပါးကိုကူညီခြင်း
+- မိသားစုနှင့်အချိန်ကုန်ဆုံးခြင်း
+- ကိုယ်ပိုင်အောင်မြင်မှုအတွက်ရည်မှန်းချက်ထားရှိခြင်း
+
+၂။ ရင်ဆိုင်ကျော်လွှားခြင်း
+- အခက်အခဲများကိုရင်ဆိုင်ရခြင်း
+- ကျရှုံးမှုမှသင်ခန်းစာယူခြင်း
+- ဇွဲလုံ့လထားရှိခြင်း
+- အခက်အခဲများကိုအခွင့်အလမ်းအဖြစ်မြင်ခြင်း
+- မျှော်လင့်ချက်မဆုံးရှုံးခြင်း
+
+၃။ ဆက်ဆံရေး
+- မိသားစုဆက်ဆံရေး
+- မိတ်ဆွေဆက်ဆံရေး
+- အလုပ်ခွင်ဆက်ဆံရေး
+- ချစ်ခြင်းမေတ္တာဆက်ဆံရေး
+- ကိုယ်ပိုင်နှင့်အခြားသူများဆက်ဆံရေး
+
+၄။ ငွေကြေးစီမံခန့်ခွဲမှု
+- အသုံးစရိတ်စီမံခန့်ခွဲခြင်း
+- ငွေစုခြင်း
+- ရင်းနှီးမြှုပ်နှံခြင်း
+- အိမ်ထောင်စုဘဏ္ဍာရေးစီမံခန့်ခွဲမှု
+- အနာဂတ်အတွက်ငွေကြေးစီမံကိန်း
+
+၅။ ကိုယ်ရည်ကိုယ်သွေးဖွံ့ဖြိုးမှု
+- မိမိကိုယ်ကိုသိရှိခြင်း
+- စိတ်ခံစားမှုထိန်းချုပ်နိုင်ခြင်း
+- ဆုံးဖြတ်ချက်ချနိုင်ခြင်း
+- အချိန်စီမံခန့်ခွဲနိုင်ခြင်း
+- ပြဿနာဖြေရှင်းနိုင်ခြင်း
+
+၆။ လူမှုရေးတာဝန်
+- လူ့အဖွဲ့အစည်းအတွက်ပံ့ပိုးခြင်း
+- စေတနာ့ဝန်ထမ်းလုပ်ခြင်း
+- ပတ်ဝန်းကျင်ထိန်းသိမ်းခြင်း
+- သဘာဝအရင်းအမြစ်များကာကွယ်ခြင်း
+- နောင်လာနောက်သားများအတွက်အမွေထားရှိခြင်း
+
+၇။ ကျန်းမာရေးနှင့်လူနေမှုပုံစံ
+- ညီညွတ်မျှတသောအစားအစာ
+- ကိုယ်လက်လှုပ်ရှားမှု
+- စိတ်ဖိစီးမှုလျှော့ချခြင်း
+- အိပ်စက်ခြင်း
+- မူးယစ်ဆေးဝါးရှောင်ကြဉ်ခြင်း
+
+၈။ ပညာရေးနှင့်အသက်မွေးဝမ်းကျောင်း
+- ပညာသင်ကြားခြင်း
+- အသက်မွေးဝမ်းကျောင်းပညာရပ်
+- လုပ်ငန်းခွင်ကျွမ်းကျင်မှု
+- အသက်မွေးဝမ်းကျောင်းပြောင်းလဲခြင်း
+- တစ်သက်တာသင်ယူမှု
+
+၉။ အနုပညာနှင့်ဖန်တီးမှု
+- ဖန်တီးမှုစွမ်းအားဖွံ့ဖြိုးခြင်း
+- အနုပညာဖြင့်စိတ်ခံစားမှုဖော်ပြခြင်း
+- အနုပညာဖြင့်ဝင်ငွေရှာခြင်း
+- အနုပညာဖြင့်လူမှုရေးပြဿနာများဖော်ပြခြင်း
+- အနုပညာဖြင့်လူ့အဖွဲ့အစည်းကိုပြောင်းလဲခြင်း
+
+၁၀။ ဘဝ၏အဓိပ္ပါယ်
+- ဘဝ၏အဓိပ္ပါယ်ကိုရှာဖွေခြင်း
+- ကိုယ်ပိုင်တန်ဖိုးများသတ်မှတ်ခြင်း
+- ရည်မှန်းချက်များထားရှိခြင်း
+- ဘဝခရီးစဉ်ကိုအဓိပ္ပါယ်ဖွင့်ခြင်း
+- နောင်လာနောက်သားများအတွက်အမွေထားရှိခြင်း
+
+ဘဝအတွေ့အကြုံများသည် လူတစ်ဦးစီအတွက် ထူးခြားသောသင်ခန်းစာများဖြစ်သည်။ အတွေ့အကြုံတိုင်းသည် အဖိုးတန်သင်ခန်းစာတစ်ခုဖြစ်ပြီး လူတစ်ဦး၏ဘဝခရီးကို ပိုမိုကြွယ်ဝစေသည်။`
+                }
+            ],
+            authors: [
+                {
+                    id: 1,
+                    name: "ဂေါတမဗုဒ္ဓ",
+                    bio: "ဗုဒ္ဓဘာသာ၏တည်ထောင်သူ၊ ကမ္ဘာ့အကြီးမြတ်ဆုံးစာရေးဆရာတစ်ဦး"
+                },
+                {
+                    id: 3,
+                    name: "ရွှေပြည်စိုး",
+                    bio: "မြန်မာစာပေလောက၏နာမည်ကျော်ကဗျာဆရာ"
+                },
+                {
+                    id: 4,
+                    name: "မင်းသုဝဏ်",
+                    bio: "မြန်မာ့ခေတ်သစ်ကဗျာဆရာ၊ စာရေးဆရာ"
+                },
+                {
+                    id: 5,
+                    name: "ဇော်ဂျီ",
+                    bio: "မြန်မာ့ကဗျာဆရာ၊ စာရေးဆရာ၊ နိုင်ငံရေးသမား"
+                },
+                {
+                    id: 6,
+                    name: "သာဓု",
+                    bio: "မြန်မာဝတ္ထုရေးဆရာ၊ စာပေပညာရှင်"
+                },
+                {
+                    id: 7,
+                    name: "မိုးမြေ",
+                    bio: "ခေတ်သစ်မြန်မာဝတ္ထုရေးဆရာ"
+                },
+                {
+                    id: 8,
+                    name: "ရွှေပြည်သာ",
+                    bio: "မြန်မာစာပေလောက၏နာမည်ကျော်စာရေးဆရာ"
+                },
+                {
+                    id: 9,
+                    name: "ဥာဏ်ကြီးရှင်",
+                    bio: "မြန်မာ့ဟာသစာပေ၏အထင်ကရစာရေးဆရာ"
+                },
+                {
+                    id: 10,
+                    name: "ကျေးလက်ဟာသစာရေးဆရာ",
+                    bio: "ကျေးလက်ဘဝမှဟာသများကိုရေးသားသူ"
+                },
+                {
+                    id: 11,
+                    name: "ယဉ်ကျေးမှုသုတေသီများ",
+                    bio: "မြန်မာ့ရိုးရာယဉ်ကျေးမှုကိုလေ့လာသူများ"
+                },
+                {
+                    id: 12,
+                    name: "သမိုင်းပညာရှင်များ",
+                    bio: "ကမ္ဘာ့သမိုင်းကိုလေ့လာသူများ"
+                },
+                {
+                    id: 13,
+                    name: "သိပ္ပံပညာရှင်များ",
+                    bio: "သိပ္ပံပညာရပ်များကိုလေ့လာသူများ"
+                },
+                {
+                    id: 14,
+                    name: "နည်းပညာပညာရှင်များ",
+                    bio: "နည်းပညာခေတ်သစ်ကိုလေ့လာသူများ"
+                },
+                {
+                    id: 15,
+                    name: "ဆရာဝန်များနှင့်ကျန်းမာရေးပညာရှင်များ",
+                    bio: "ကျန်းမာရေးဗဟုသုတများကိုဖြန့်ဝေသူများ"
+                },
+                {
+                    id: 16,
+                    name: "စီးပွားရေးပညာရှင်များ",
+                    bio: "စီးပွားရေးပညာရပ်များကိုလေ့လာသူများ"
+                },
+                {
+                    id: 17,
+                    name: "ရှေ့နေများနှင့်ဥပဒေပညာရှင်များ",
+                    bio: "ဥပဒေပညာရပ်များကိုလေ့လာသူများ"
+                },
+                {
+                    id: 18,
+                    name: "ပတ်ဝန်းကျင်ထိန်းသိမ်းရေးပညာရှင်များ",
+                    bio: "ပတ်ဝန်းကျင်ထိန်းသိမ်းရေးကိုလေ့လာသူများ"
+                },
+                {
+                    id: 19,
+                    name: "စာပေနှင့်အနုပညာပညာရှင်များ",
+                    bio: "စာပေနှင့်အနုပညာပညာရပ်များကိုလေ့လာသူများ"
+                },
+                {
+                    id: 20,
+                    name: "ဘဝအတွေ့အကြုံရှင်များ",
+                    bio: "ဘဝအတွေ့အကြုံများကိုမျှဝေသူများ"
+                }
+            ]
+        };
+
+        // =============================================
+        // Favorites System
+        // =============================================
+        let favoriteBooks = JSON.parse(localStorage.getItem('favoriteBooks')) || [];
+        
+        // Function to save favorites to localStorage
+        function saveFavorites() {
+            localStorage.setItem('favoriteBooks', JSON.stringify(favoriteBooks));
+        }
+
+        // Function to check if a book is in favorites
+        function isBookInFavorites(bookId) {
+            return favoriteBooks.includes(bookId);
+        }
+
+        // Function to toggle favorite status
+        function toggleFavorite(bookId) {
+            const index = favoriteBooks.indexOf(bookId);
+            if (index === -1) {
+                // Add to favorites
+                favoriteBooks.push(bookId);
+                showNotification('အနှစ်သက်ဆုံးစာအုပ်များထဲသို့ ထည့်သွင်းပြီးပါပြီ');
+            } else {
+                // Remove from favorites
+                favoriteBooks.splice(index, 1);
+                showNotification('အနှစ်သက်ဆုံးစာအုပ်များထဲမှ ဖယ်ရှားပြီးပါပြီ');
+            }
+            saveFavorites();
+            displayFavoriteBooks();
+            
+            // Update favorite button on current book card
+            updateFavoriteButton(bookId);
+        }
+
+        // Function to update favorite button appearance
+        function updateFavoriteButton(bookId) {
+            const favoriteBtn = document.querySelector(`.favorite-btn[data-book-id="${bookId}"]`);
+            if (favoriteBtn) {
+                if (isBookInFavorites(bookId)) {
+                    favoriteBtn.classList.add('active');
+                    favoriteBtn.innerHTML = '<i class="fas fa-heart"></i>';
+                } else {
+                    favoriteBtn.classList.remove('active');
+                    favoriteBtn.innerHTML = '<i class="far fa-heart"></i>';
+                }
+            }
+        }
+
+        // Function to display favorite books
+        function displayFavoriteBooks() {
+            const favoriteBooksList = document.getElementById('favoriteBooksList');
+            favoriteBooksList.innerHTML = '';
+
+            if (favoriteBooks.length === 0) {
+                favoriteBooksList.innerHTML = '<div class="empty-favorite">အနှစ်သက်ဆုံးစာအုပ်များ မရှိသေးပါ</div>';
+                return;
+            }
+
+            favoriteBooks.forEach(bookId => {
+                const book = libraryData.books.find(b => b.id === bookId);
+                if (book) {
+                    const author = libraryData.authors.find(a => a.id === book.authorId);
+                    const favoriteBookItem = document.createElement('li');
+                    favoriteBookItem.className = 'favorite-book-item';
+                    favoriteBookItem.innerHTML = `
+                        <div>
+                            <div class="favorite-book-title">${book.title}</div>
+                            <div class="favorite-book-author">${author ? author.name : 'Unknown Author'}</div>
+                        </div>
+                        <button class="remove-favorite-btn" data-book-id="${book.id}" title="ဖယ်ရှားမည်">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    
+                    // Add click event to open reader
+                    favoriteBookItem.addEventListener('click', (e) => {
+                        if (!e.target.classList.contains('remove-favorite-btn')) {
+                            openReader(book);
+                        }
+                    });
+                    
+                    // Add click event to remove button
+                    const removeBtn = favoriteBookItem.querySelector('.remove-favorite-btn');
+                    removeBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleFavorite(book.id);
+                    });
+                    
+                    favoriteBooksList.appendChild(favoriteBookItem);
+                }
+            });
+        }
+
+        // =============================================
+        // Audio Player Variables
+        // =============================================
+        let currentAudio = null;
+        let isPlaying = false;
+        let currentBook = null;
+
+        // =============================================
+        // စာအုပ်များကို ပြသရန် Function
+        // =============================================
+        function displayBooks(books) {
+            const booksContainer = document.getElementById('booksContainer');
+            booksContainer.innerHTML = '';
+
+            books.forEach(book => {
+                const author = libraryData.authors.find(a => a.id === book.authorId);
+                const isFavorite = isBookInFavorites(book.id);
+                
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <div class="book-cover" style="background-image: url('${book.cover}')">
+                        <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-book-id="${book.id}" title="${isFavorite ? 'အနှစ်သက်ဆုံးမှ ဖယ်ရှားမည်' : 'အနှစ်သက်ဆုံးထည့်မည်'}">
+                            <i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="book-info">
+                        <div class="book-name">${book.title}</div>
+                        <div class="book-author-card">${author ? author.name : 'Unknown Author'}</div>
+                        <div class="book-category">${getCategoryName(book.category)}</div>
+                    </div>
+                `;
+                
+                // Add click event to book card
+                bookCard.addEventListener('click', () => openReader(book));
+                
+                // Add click event to favorite button
+                const favoriteBtn = bookCard.querySelector('.favorite-btn');
+                favoriteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFavorite(book.id);
+                });
+                
+                booksContainer.appendChild(bookCard);
+            });
+        }
+
+        // =============================================
+        // စာရေးဆရာများကို ပြသရန် Function
+        // =============================================
+        function displayAuthors() {
+            const authorsList = document.getElementById('authorsList');
+            authorsList.innerHTML = '';
+
+            libraryData.authors.forEach(author => {
+                const authorItem = document.createElement('li');
+                authorItem.className = 'author-item';
+                authorItem.innerHTML = `
+                    <div class="author-name">${author.name}</div>
+                    <div class="author-bio">${author.bio}</div>
+                `;
+                authorItem.addEventListener('click', () => showBooksByAuthor(author.id));
+                authorsList.appendChild(authorItem);
+            });
+        }
+
+        // =============================================
+        // Helper Functions
+        // =============================================
+        function getCategoryName(category) {
+            const categoryNames = {
+                'all': 'စာအုပ်များအားလုံး',
+                'buddhist': 'ဗုဒ္ဓစာပေများ',
+                'poetry': 'ကဗျာများ',
+                'novel': 'ဝတ္ထုများ',
+                'humor': 'ဟာသများ',
+                'knowledge': 'ဗဟုသုတ'
+            };
+            return categoryNames[category] || category;
+        }
+
+        function showBooksByAuthor(authorId) {
+            const filteredBooks = libraryData.books.filter(book => book.authorId === authorId);
+            displayBooks(filteredBooks);
+            
+            // Close authors menu
+            document.getElementById('authorsMenu').classList.remove('active');
+            
+            // Update category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            showNotification('စာရေးဆရာ၏ စာအုပ်များကို ပြသထားသည်');
+        }
+
+        function setActiveFontButton(buttonId) {
+            document.querySelectorAll('.font-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(buttonId).classList.add('active');
+        }
+
+        function setActiveReaderFontButton(buttonId) {
+            document.querySelectorAll('.reader-font-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(buttonId).classList.add('active');
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        function openReader(book) {
+            currentBook = book;
+            
+            // Set reader content
+            document.getElementById('readerTitle').textContent = book.title;
+            document.getElementById('readerContent').textContent = book.content;
+            
+            // Set audio info if available
+            if (book.audioUrl) {
+                document.getElementById('audioPlayer').style.display = 'block';
+                document.getElementById('audioTitle').textContent = `${book.title} - စာဖတ်သံ`;
+                setupAudioPlayer(book.audioUrl);
+            } else {
+                document.getElementById('audioPlayer').style.display = 'none';
+            }
+            
+            // Show reader view
+            document.getElementById('readerView').style.display = 'flex';
+            
+            // Update favorite button in reader if needed
+            updateReaderFavoriteButton();
+        }
+
+        function setupAudioPlayer(audioUrl) {
+            // Clean up previous audio if exists
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            
+            // Create new audio element
+            currentAudio = new Audio(audioUrl);
+            isPlaying = false;
+            
+            // Setup event listeners
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const stopBtn = document.getElementById('stopBtn');
+            const volumeSlider = document.getElementById('volumeSlider');
+            const progressBar = document.getElementById('progressBar');
+            
+            // Play/Pause button
+            playPauseBtn.addEventListener('click', () => {
+                if (!currentAudio) return;
+                
+                if (isPlaying) {
+                    currentAudio.pause();
+                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                } else {
+                    currentAudio.play();
+                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            // Stop button
+            stopBtn.addEventListener('click', () => {
+                if (!currentAudio) return;
+                
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                isPlaying = false;
+                updateProgressBar();
+            });
+            
+            // Volume slider
+            volumeSlider.addEventListener('input', () => {
+                if (!currentAudio) return;
+                currentAudio.volume = volumeSlider.value / 100;
+            });
+            
+            // Progress bar
+            progressBar.addEventListener('input', () => {
+                if (!currentAudio) return;
+                currentAudio.currentTime = (progressBar.value / 100) * currentAudio.duration;
+            });
+            
+            // Update progress as audio plays
+            currentAudio.addEventListener('timeupdate', () => {
+                updateProgressBar();
+            });
+            
+            // Update when audio ends
+            currentAudio.addEventListener('ended', () => {
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                isPlaying = false;
+            });
+            
+            // Update time display
+            function updateProgressBar() {
+                if (!currentAudio) return;
+                
+                const currentTime = document.getElementById('currentTime');
+                const durationTime = document.getElementById('durationTime');
+                
+                // Update time displays
+                currentTime.textContent = formatTime(currentAudio.currentTime);
+                durationTime.textContent = formatTime(currentAudio.duration);
+                
+                // Update progress bar
+                if (!isNaN(currentAudio.duration)) {
+                    progressBar.value = (currentAudio.currentTime / currentAudio.duration) * 100;
+                }
+            }
+            
+            function formatTime(seconds) {
+                if (isNaN(seconds)) return '0:00';
+                
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+            
+            // Initialize progress bar
+            currentAudio.addEventListener('loadedmetadata', () => {
+                updateProgressBar();
+            });
+        }
+
+        function updateReaderFavoriteButton() {
+            // This function would update the favorite button in the reader view
+            // Currently we're updating the button on the book card
+            if (currentBook) {
+                updateFavoriteButton(currentBook.id);
+            }
+        }
+
+        // =============================================
+        // စာကြည့်တိုက်ကို စတင်ခြင်း
+        // =============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Welcome text animation
+            const welcomeText = "█▓▒░⡷ᴡᴇʟᴄᴏᴍᴇ 𓆪ᴛᴏ𓆪 ʟɪʙʀᴀʀʏ ⢾░▒▓█";
+            const welcomeElement = document.getElementById('welcomeText');
+            
+            welcomeText.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.style.animationDelay = `${1.0 + index * 0.1}s`;
+                welcomeElement.appendChild(span);
+            });
+
+            // Hide loading screen after 4 seconds
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                document.getElementById('loadingScreen').style.visibility = 'hidden';
+                document.getElementById('mainContainer').style.display = 'flex';
+                
+                // Initialize library
+                displayBooks(libraryData.books);
+                displayAuthors();
+                displayFavoriteBooks();
+                
+                // Show notification
+                showNotification('စာကြည့်တိုက်မှကြိုဆိုပါသည်!');
+            }, 4000);
+
+            // Category filtering
+            document.querySelectorAll('.category-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('.category-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    let filteredBooks;
+                    
+                    if (category === 'all') {
+                        filteredBooks = libraryData.books;
+                    } else {
+                        filteredBooks = libraryData.books.filter(book => book.category === category);
+                    }
+                    
+                    displayBooks(filteredBooks);
+                });
+            });
+
+            // Theme toggle
+            document.getElementById('themeBtn').addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('dark-mode')) {
+                    icon.className = 'fas fa-sun';
+                    this.title = 'နေ့ဖက်မုဒ်';
+                } else {
+                    icon.className = 'fas fa-moon';
+                    this.title = 'ညဖက်မုဒ်';
+                }
+            });
+
+            // Menu controls
+            document.getElementById('menuBtn').addEventListener('click', function() {
+                document.getElementById('authorsMenu').classList.add('active');
+            });
+
+            document.getElementById('closeMenu').addEventListener('click', function() {
+                document.getElementById('authorsMenu').classList.remove('active');
+            });
+
+            // Favorite books menu controls
+            document.getElementById('favoriteMenuBtn').addEventListener('click', function() {
+                document.getElementById('favoriteBooksMenu').classList.add('active');
+            });
+
+            document.getElementById('closeFavoriteMenu').addEventListener('click', function() {
+                document.getElementById('favoriteBooksMenu').classList.remove('active');
+            });
+
+            // Font size controls
+            document.getElementById('fontSmall').addEventListener('click', function() {
+                setActiveFontButton('fontSmall');
+                document.querySelectorAll('.book-name').forEach(el => {
+                    el.style.fontSize = '1rem';
+                });
+            });
+
+            document.getElementById('fontMedium').addEventListener('click', function() {
+                setActiveFontButton('fontMedium');
+                document.querySelectorAll('.book-name').forEach(el => {
+                    el.style.fontSize = '1.2rem';
+                });
+            });
+
+            document.getElementById('fontLarge').addEventListener('click', function() {
+                setActiveFontButton('fontLarge');
+                document.querySelectorAll('.book-name').forEach(el => {
+                    el.style.fontSize = '1.4rem';
+                });
+            });
+
+            document.getElementById('fontXLarge').addEventListener('click', function() {
+                setActiveFontButton('fontXLarge');
+                document.querySelectorAll('.book-name').forEach(el => {
+                    el.style.fontSize = '1.6rem';
+                });
+            });
+
+            // Reader font controls
+            document.getElementById('readerFontSmall').addEventListener('click', function() {
+                setActiveReaderFontButton('readerFontSmall');
+                document.getElementById('readerContent').className = 'reader-content font-small';
+            });
+
+            document.getElementById('readerFontMedium').addEventListener('click', function() {
+                setActiveReaderFontButton('readerFontMedium');
+                document.getElementById('readerContent').className = 'reader-content font-medium';
+            });
+
+            document.getElementById('readerFontLarge').addEventListener('click', function() {
+                setActiveReaderFontButton('readerFontLarge');
+                document.getElementById('readerContent').className = 'reader-content font-large';
+            });
+
+            // Close reader
+            document.getElementById('closeReader').addEventListener('click', function() {
+                document.getElementById('readerView').style.display = 'none';
+                
+                // Stop audio if playing
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio = null;
+                    isPlaying = false;
+                }
+            });
+
+            // Search functionality
+            const searchBar = document.getElementById('searchBar');
+            const searchResults = document.getElementById('searchResults');
+            
+            searchBar.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                
+                if (query.length === 0) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+                
+                // Search in books and authors
+                const results = [];
+                
+                // Search in books
+                libraryData.books.forEach(book => {
+                    if (book.title.toLowerCase().includes(query) || 
+                        book.author.toLowerCase().includes(query)) {
+                        const author = libraryData.authors.find(a => a.id === book.authorId);
+                        results.push({
+                            type: 'book',
+                            id: book.id,
+                            title: book.title,
+                            author: author ? author.name : 'Unknown Author',
+                            book: book
+                        });
+                    }
+                });
+                
+                // Search in authors
+                libraryData.authors.forEach(author => {
+                    if (author.name.toLowerCase().includes(query)) {
+                        results.push({
+                            type: 'author',
+                            id: author.id,
+                            title: author.name,
+                            subtitle: author.bio,
+                            author: author
+                        });
+                    }
+                });
+                
+                // Display results
+                searchResults.innerHTML = '';
+                
+                if (results.length === 0) {
+                    const noResult = document.createElement('div');
+                    noResult.className = 'search-result-item';
+                    noResult.textContent = 'မတွေ့ပါ';
+                    searchResults.appendChild(noResult);
+                } else {
+                    results.forEach(result => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'search-result-item';
+                        
+                        if (result.type === 'book') {
+                            resultItem.innerHTML = `
+                                <div><strong>${result.title}</strong></div>
+                                <div style="font-size: 0.9rem; color: #33ff99;">${result.author}</div>
+                            `;
+                            resultItem.addEventListener('click', () => {
+                                openReader(result.book);
+                                searchBar.value = '';
+                                searchResults.style.display = 'none';
+                            });
+                        } else {
+                            resultItem.innerHTML = `
+                                <div><strong>${result.title}</strong></div>
+                                <div style="font-size: 0.9rem; color: #33ccff;">စာရေးဆရာ</div>
+                            `;
+                            resultItem.addEventListener('click', () => {
+                                showBooksByAuthor(result.id);
+                                searchBar.value = '';
+                                searchResults.style.display = 'none';
+                            });
+                        }
+                        
+                        searchResults.appendChild(resultItem);
+                    });
+                }
+                
+                searchResults.style.display = 'block';
+            });
+            
+            // Hide search results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchBar.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
